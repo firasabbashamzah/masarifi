@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0f1f">
+<meta name="format-detection" content="telephone=no,date=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مصاريفي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>تطبيق مصاريفي</title>
+<link href="fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--card:#26172d;--line:#3a2742;--ink:#fff;--mute:#b9a9c6;--rose:#ff8fa3;--dusk:#8f7aa8;--in:#7fd6a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic","Inter Tight",system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+h1{font:700 24px/1.2 "IBM Plex Sans Arabic",sans-serif;margin:8px 0 4px}
+h2{font-size:24px;margin:4px 0 16px}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.ver{border:2px solid var(--rose);color:var(--rose);border-radius:8px;padding:2px 10px;font:500 15px "Inter Tight",sans-serif}
+.hello{display:flex;align-items:center;gap:10px;margin:12px 0 18px;font-size:16px}
+.namebox{border:2px solid var(--dusk);border-radius:10px;padding:4px 14px;min-width:120px;font-weight:700}
+.menu{display:grid;gap:8px}
+.menu button{display:flex;align-items:center;gap:14px;text-align:start;font-size:16px;padding:12px 16px}
+.menu .n{font:300 20px "Inter Tight",sans-serif;color:var(--rose);width:28px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:48px;padding:10px 16px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+button.pri{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+label.f{display:block;font-weight:700;margin:14px 0 6px;color:var(--mute);font-size:15px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#120a16;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input[readonly]{color:var(--rose);font-weight:700}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 100px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;padding:6px 10px;text-align:center}
+.seg input{flex:none;width:auto;min-height:0;accent-color:var(--rose)}
+.seg label:has(input:checked){border-color:var(--rose);background:#3a1d33}
+.pick{position:relative}
+.plist{position:absolute;inset-inline:0;top:100%;z-index:5;max-height:280px;overflow:auto;background:#120a16;border:1px solid var(--rose);border-radius:12px;margin-top:4px;display:none}
+.plist.on{display:block}
+.plist button{display:flex;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:start;min-height:44px}
+.plist .no{color:var(--rose);font-family:"Inter Tight";width:28px;flex:none}
+.plist .add{color:var(--in)}
+.hint{color:var(--mute);font-size:14px;margin-top:6px}
+.actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.actions button{flex:1 1 150px}
+.toast{position:fixed;inset-inline:16px;bottom:20px;max-width:528px;margin:0 auto;background:var(--rose);color:#1a0f1f;font-weight:700;padding:12px 16px;border-radius:12px;text-align:center;opacity:0;transform:translateY(20px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.bk{margin-top:28px;padding-top:8px;border-top:1px solid var(--line)}
+.bk h4{margin:18px 0 0;font-size:16px}
+.bkrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.bkrow>button{flex:1 1 130px}
+.bkoffer p{margin:0 0 10px}
+.bkoffer button{width:100%}
+.note{background:#2b1530;border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--mute);font-size:14px;margin-bottom:14px}
+.balrow{display:flex;gap:8px;align-items:stretch}
+.balrow .balbtn{flex:1;flex-direction:column;align-items:flex-start;gap:2px}
+.balrow .balbtn b{margin-inline-start:0;white-space:nowrap}
+.eye{flex:none;width:52px;min-height:48px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--rose);border-radius:14px}
+.eye[aria-pressed=true]{background:#3a1d33;border-color:var(--rose)}
+.mask{letter-spacing:2px}
+.balv{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:4px}
+.balv b{margin-top:0;white-space:nowrap;font-size:clamp(28px,9vw,40px)}
+[hidden]{display:none!important}
+.top+.menu{margin-top:16px}
+.bal{border:2px solid var(--rose);border-radius:16px;padding:16px;text-align:center;margin:8px 0 18px}
+.bal b{display:block;font:300 40px/1.1 "Inter Tight",sans-serif;margin-top:4px;direction:ltr}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.kpis div{background:var(--card);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--mute)}
+.kpis b{display:block;color:var(--ink);font:500 18px "Inter Tight",sans-serif;direction:ltr}
+.bars{display:grid;gap:8px;margin:10px 0 18px}
+.bar{font-size:14px}
+.bar .t{display:flex;justify-content:space-between;gap:8px}
+.bar .t span:last-child{font-family:"Inter Tight";direction:ltr}
+.bar .track{height:10px;background:var(--card);border-radius:6px;overflow:hidden;margin-top:3px}
+.bar .fill{height:100%;background:var(--rose)}
+.bar.in .fill{background:var(--in)}
+.list{display:grid;gap:8px}
+.item{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:default}
+.item .d{color:var(--mute);font-size:13px}
+.item .a{font:500 16px "Inter Tight",sans-serif;direction:ltr;white-space:nowrap;align-self:center}
+.a.in{color:var(--in)}.a.out{color:var(--rose)}
+label.item{cursor:pointer}
+label.item:has(input:checked){border-color:var(--rose)}
+label.item input{width:auto;min-height:0;accent-color:var(--rose)}
+.prose p{margin:0 0 12px}
+.notice{margin:0 0 12px;padding-inline-start:22px}
+.notice li{margin-bottom:8px}
+.lang{display:flex;gap:8px;justify-content:center;margin-top:28px;direction:rtl}
+.lang button{min-width:110px}
+.lang button.on{border-color:var(--rose);color:var(--rose)}
+.empty{color:var(--mute);text-align:center;padding:18px}
+h3{font-size:17px;margin:18px 0 8px;color:var(--mute)}
+.rates{display:grid;gap:8px}
+.rates .r{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center}
+
+.dpick{position:relative}
+.dpick .dshow{color:var(--ink);font-weight:400}
+.dpick input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.dpick:focus-within .dshow{outline:3px solid var(--rose);outline-offset:2px}
+
+.item.rep{display:block}
+.item.rep .h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.item.rep .h b{flex:1 1 auto;font-weight:500;overflow-wrap:anywhere}
+.item.rep .a{flex:none}
+.item.rep .d{margin-top:2px}
+.item.rep .desc{color:var(--ink);opacity:.8;overflow-wrap:anywhere}
+.menu .balbtn{border:2px solid var(--rose);flex-wrap:wrap}
+.menu .balbtn b{margin-inline-start:auto;font:500 18px "Inter Tight",sans-serif;color:var(--rose)}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{min-height:100vh;min-height:100dvh}
+button,label,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+main{padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+.toast{bottom:calc(20px + env(safe-area-inset-bottom))}
+.dpick input[type=date]{-webkit-appearance:none;appearance:none;min-width:100%}
+.inst{text-align:center}
+.inst img{width:96px;height:96px;border-radius:22px;border:1px solid var(--line);margin:12px auto 8px;display:block}
+.inst ol{text-align:start;display:grid;gap:10px;padding:0;margin:18px 0;list-style:none;counter-reset:s}
+.inst li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.inst li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--rose);color:#1a0f1f;font:700 16px/28px "Inter Tight",sans-serif;text-align:center}
+.inst li svg{vertical-align:-5px;color:var(--rose)}
+.inst .note{text-align:start}
+.inst .skip{background:none;border:0;color:var(--mute);text-decoration:underline;width:100%}
+.remind{margin:12px 0 16px}
+.remind button{width:100%;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"><h1>تطبيق مصاريفي</h1><p>جاري التحميل…</p></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const VERSION = '2.3';
+const MAIL = 'firasabbas@gmail.com';
+const IN = [
+ ['توفير سابق (رصيد متوفر)','Previous Savings (Available Balance)'],
+ ['راتب','Salary'],
+ ['أرباح','Profits'],
+ ['بيع ممتلكات','Sale of Property'],
+ ['إنجاز عمل للغير','Work Done for Others'],
+ ['استدانة من أقرباء أو صديق','Borrowing from Relatives or a Friend'],
+ ['قرض بنك','Bank Loan'],
+ ['استلام سلفة','Advance Received'],
+ ['هدية أو مكافأة أو حوافز','Gift, Bonus or Incentives'],
+ ['استحصال دين سابق','Collected an Old Debt'],
+ ['مبلغ من عائلتي','Money from My Family'],
+ ['سحب من رصيدي البنكي','Withdrawal from My Bank Account'],
+ ['بيع عملة أجنبية','Sale of Foreign Currency'],
+ ['استلام إيجار (عقار أو عجلة أو ممتلكات أو أجهزة)','Rent Received (Property, Car, Belongings or Devices)']
+];
+const OUT = [
+ ['شراء طعام','Food'],
+ ['شراء ملابس','Clothes'],
+ ['شراء مواد منزلية','Household Supplies'],
+ ['شراء حاجات شخصية','Personal Items'],
+ ['شراء حاجات للعائلة أو الأقارب','Things for Family or Relatives'],
+ ['شراء عطور','Perfume'],
+ ['شراء إكسسوارات','Accessories'],
+ ['شراء قرطاسية أو كتب أو مجلات','Stationery, Books or Magazines'],
+ ['شراء نباتات','Plants'],
+ ['شراء جهاز','Device Purchase'],
+ ['شراء مفروشات أو سجاد','Furniture or Carpets'],
+ ['شراء مجوهرات أو مصوغات ذهبية','Jewellery or Gold'],
+ ['شراء دراجة','Bike Purchase'],
+ ['شراء عجلة (سيارة)','Car Purchase'],
+ ['شراء عقار أو بناية','Property or Building Purchase'],
+ ['شراء عملة أجنبية','Purchase of Foreign Currency'],
+ ['دفع فاتورة كهرباء','Electricity Bill'],
+ ['دفع كهرباء مولدة','Generator Electricity'],
+ ['دفع فاتورة ماء','Water Bill'],
+ ['دفع فاتورة هاتف','Phone Bill'],
+ ['اشتراك إنترنت','Internet Subscription'],
+ ['شراء رصيد موبايل','Mobile Credit Top-Up'],
+ ['إيجار دار','House Rent'],
+ ['دفع قسط عقار','Property Instalment'],
+ ['دفع قسط قرض بنك','Bank Loan Instalment'],
+ ['دفع قسط سلفة','Advance Instalment'],
+ ['تسديد دَين','Debt Repayment'],
+ ['صيانة منزل','Home Maintenance'],
+ ['صيانة عجلة (السيارة)','Car Maintenance'],
+ ['صيانة دراجة','Bike Maintenance'],
+ ['تعبئة وقود إلى السيارة أو الدراجة','Fuel for Car or Bike'],
+ ['شراء دواء','Medicine'],
+ ['طبيب أو فحوصات طبية','Doctor or Medical Tests'],
+ ['حلاقة أو عناية شخصية','Haircut or Personal Care'],
+ ['أجور نقل','Transport'],
+ ['أجور دراسة أو دورة تدريبية','Tuition or Training Course'],
+ ['مصاريف خدمات للدولة أو جباية','Government Services or Fees'],
+ ['أجور خدمات عادية أو خدمات إلكترونية','Regular or Electronic Service Fees'],
+ ['ترفيه (مطعم أو مسبح أو ألعاب أو سينما أو سفرة أو فندق أو سيارة أو طيران أو حدائق أو عيد ميلاد)','Entertainment (Restaurant, Pool, Games, Cinema, Trip, Hotel, Car, Flights, Parks, Birthday)'],
+ ['مصاريف فرح أو حزن','Wedding or Funeral Costs'],
+ ['مصاريف مناسبة دينية أو اجتماعية','Religious or Social Occasion'],
+ ['دفع واجب شرعي أو ديني أو اجتماعي','Religious or Social Duty'],
+ ['مصروف البيت','Household Expenses'],
+ ['إعطاء مبلغ لأحد أفراد العائلة','Money Given to a Family Member'],
+ ['إعطاء هدية لقريب أو صديق','Gift to a Relative or Friend'],
+ ['تسليف صديق أو قريب','Lending to a Friend or Relative'],
+ ['تبرع للخير','Charity'],
+ ['شحن مبلغ إلى بطاقة مصرفية','Top-Up to Bank Card'],
+ ['إيداع في بنك','Bank Deposit']
+];
+const CUR = [['USD','دولار','US Dollar'],['EUR','يورو','Euro'],['TOMAN','تومان إيراني','Iranian Toman'],['TRY','ليرة تركية','Turkish Lira'],['SAR','ريال سعودي','Saudi Riyal'],['AED','درهم إماراتي','UAE Dirham'],['CNY','يوان صيني','Chinese Yuan'],['GBP','جنيه إسترليني (باوند)','Pound Sterling'],['EGP','جنيه مصري','Egyptian Pound']];
+
+const T = {
+ ar:{bkHintWeb:'بياناتك محفوظة داخل التطبيق على هذا الجهاز فقط. إذا حذفت التطبيق من الشاشة الرئيسية تُحذف البيانات معه، لذلك احفظ نسخة احتياطية من وقت إلى آخر.',bkSaveWeb:'حفظ نسخة الآن',bkSaveHint:'اختر «حفظ في الملفات» لحفظها على الهاتف أو iCloud Drive، أو اختر Google Drive أو أي تطبيق آخر.',bkLoadWeb:'اختيار ملف النسخة',bkLoadHint:'تعمل أيضاً مع ملف النسخة الاحتياطية المحفوظ من تطبيق الأندرويد.',bkLast:'آخر نسخة احتياطية: %',bkNever:'لم تُحفظ نسخة احتياطية بعد',bkConfirm:'في هذا الملف % عملية. سيستبدل الاسترجاع البيانات الموجودة الآن (# عملية). هل تريد المتابعة؟',bkRemind:'مرّ أسبوع أو أكثر على تعديلات غير محفوظة في نسخة احتياطية.',
+  insTitle:'ثبّت «مصاريفي» على الآيفون',insSteps:['افتح هذه الصفحة في متصفح Safari.','اضغط زر المشاركة ~. إذا لم يظهر، فاضغط زر القائمة (…) بجانب عنوان الموقع أولاً، ثم «مشاركة».','مرّر القائمة إلى الأسفل واختر «إضافة إلى الشاشة الرئيسية».','إذا ظهر الخيار «فتح كتطبيق ويب» فاتركه مفعّلاً، ثم اضغط «إضافة».','افتح «مصاريفي» من أيقونته على الشاشة الرئيسية وابدأ التسجيل.'],insWarn:'سجّل مصاريفك من الأيقونة فقط، لأن ما يُسجَّل داخل Safari لا ينتقل إلى التطبيق المثبّت.',insSkip:'تجربة التطبيق هنا دون تثبيت',bkTitle:'النسخ الاحتياطي',bkHint:'يحفظ التطبيق نسخة تلقائية بعد كل تعديل في الملف % على الهاتف، وتبقى حتى لو حُذف التطبيق. ويمكنك أيضاً حفظ نسخة على Google Drive.',bkSave:'حفظ نسخة احتياطية',bkLoad:'استرجاع نسخة احتياطية',bkShare:'على Google Drive',bkExport:'على الهاتف',bkImport:'من الهاتف',bkImportDrive:'من Google Drive',bkNoDrive:'تطبيق Google Drive غير موجود على الهاتف، اختر مكاناً آخر',bkOfferBtn:'استرجاع من نسخة احتياطية',bkImportHint:'الاسترجاع يستبدل البيانات الموجودة الآن بالبيانات المحفوظة في الملف.',bkSaved:'تم حفظ النسخة الاحتياطية',bkFail:'تعذّر فتح الملف أو حفظه',bkRestored:'تم استرجاع بياناتك',bkBad:'هذا الملف ليس نسخة احتياطية من تطبيق مصاريفي',bkOffer:'هل حذفت التطبيق سابقاً؟ يمكنك استرجاع بياناتك من نسخة احتياطية.',
+  title:'تطبيق مصاريفي',myBal:'رصيدي المالي الحالي',hello:'مرحباً',noname:'ضع اسمك في الإعدادات',receive:'استلام مبلغ',pay:'دفع مبلغ',reports:'تقارير مالية',edit:'تعديل مبلغ',dayOps:'العمليات في هذا التاريخ',notice:'تنويه',noticeText:['التطبيق لا يحتاج إلى إنترنت، والبيانات محفوظة على هذا الجهاز فقط، ولا يتم إرسالها إلى أي جهة أخرى.'],fbTitle:'الملاحظات والاقتراحات',design:'التصميم',showBal:'إظهار الرصيد',hideBal:'إخفاء الرصيد',hidden:'الرصيد مخفي',digitsOnly:'أدخل أرقاماً فقط',more:'عرض المزيد من العمليات (%)',shown:'معروض % من أصل #',prefs:'الإعدادات',purpose:'الغاية من التطبيق',about:'حول التطبيق',
+  currency:'العملة',dinar:'دينار',other:'عملة أخرى',amount:'المبلغ',curType:'نوع العملة',rate:'سعر الصرف (كم دينار للواحد)',local:'المبلغ بالعملة المحلية (دينار)',kind:'نوع المبلغ',kindPh:'اكتب للبحث، مثلاً: صيانة',kindIn:'نوع المبلغ المستلم',kindPhIn:'اكتب للبحث، مثلاً: راتب',desc:'الوصف أو الملاحظة',save:'خزن',back:'عودة للقائمة الرئيسية',
+  addNew:'إضافة «%» كباب جديد',addHint:'إذا لم تجد الباب، اكتب اسمه واختر «إضافة كباب جديد».',pickCur:'اختر العملة',
+  saved:'تم الخزن',needAmt:'اكتب المبلغ',needCat:'اختر نوع المبلغ من القائمة',needCur:'اختر نوع العملة',needRate:'اكتب سعر الصرف',
+  name:'الاسم',rates:'سعر التصريف',ratesHint:'يُستخدم في حساب المبلغ بالدينار عند الاستلام أو الدفع بعملة أخرى.',
+  opType:'نوع العملية',inc:'استلام مبالغ',exp:'دفع مبالغ',opDate:'اختر تاريخ العملية',pickOp:'اختر العملية المراد تعديلها',noOps:'لا توجد عمليات في هذا اليوم.',newAmt:'المبلغ الجديد',current:'المبلغ الحالي',needPick:'اختر العملية أولاً',
+  balance:'رصيدي الحالي',period:'الفترة',p24:'24 ساعة',pw:'أسبوع',pm:'شهر',py:'سنة',pc:'فترة محددة',from:'من',to:'إلى',pickDate:'اختر تاريخ العملية.',dmy:'يوم/شهر/سنة',
+  view:'التقرير',vAll:'حركاتي المالية',vOut:'تقرير بالمصاريف',vIn:'تقرير بالواردات',totIn:'الواردات',totOut:'المصاريف',net:'الصافي',byCat:'حسب الباب',ops:'العمليات',none:'لا توجد عمليات في هذه الفترة.',
+  local1:'التطبيق لا يحتاج إلى إنترنت، والبيانات محفوظة على هذا الجهاز فقط.',connecting:'جاري الاتصال بالحفظ…',err:'حدث خطأ أثناء الخزن، حاول مرة أخرى',
+  purposeText:['أنا كربّ أسرة أو كفرد من المجتمع أتساءل وأتعجب دوماً عن سبب نقصان نقودي بسرعة، لأني لا أذكر مصاريفي بدقة، ولا أعرف أين ذهبت نقودي.','هذا التطبيق البسيط يوثّق عملية صرف النقود بدقة، ويعطينا تقارير عن فقرات الصرفيات، حتى نكون على دراية بحركات حساباتنا المالية.'],
+  aboutText:['تطبيق مصاريفي، النسخة %.','تم تصميم وبرمجة هذا التطبيق المجاني بواسطة المهندس فراس عباس حمزة باستخدام الذكاء الاصطناعي.'],
+  contact:'يسعدنا وصول ملاحظاتك واقتراحاتك. يمكنك مراسلتنا على البريد الإلكتروني التالي:',
+  cur:'د.ع',ver:'نسخة'},
+ en:{bkHintWeb:'Your data is saved inside the app on this device only. Deleting the app from the Home Screen deletes the data with it, so save a backup from time to time.',bkSaveWeb:'Save a Backup Now',bkSaveHint:'Choose “Save to Files” to keep it on the phone or iCloud Drive, or choose Google Drive or any other app.',bkLoadWeb:'Choose a Backup File',bkLoadHint:'Backup files from the Android app work here too.',bkLast:'Last backup: %',bkNever:'No backup saved yet',bkConfirm:'This file has % operations. Restoring replaces the data you have now (# operations). Continue?',bkRemind:'You have changes from a week ago or more that are not in a backup.',
+  insTitle:'Install My Expenses on iPhone',insSteps:['Open this page in Safari.','Tap the Share button ~. If you do not see it, tap the menu button (…) next to the address first, then “Share”.','Scroll down and choose “Add to Home Screen”.','If you see “Open as Web App”, leave it on, then tap “Add”.','Open the app from its Home Screen icon and start recording.'],insWarn:'Record your expenses from the icon only. Anything recorded inside Safari does not move to the installed app.',insSkip:'Try the app here without installing',bkTitle:'Backup',bkHint:'The app saves an automatic backup after every change to % on your phone, and it stays even if the app is uninstalled. You can also save a copy on Google Drive.',bkSave:'Save a Backup',bkLoad:'Restore a Backup',bkShare:'To Google Drive',bkExport:'To the Phone',bkImport:'From the Phone',bkImportDrive:'From Google Drive',bkNoDrive:'Google Drive is not installed on this phone, choose another place',bkOfferBtn:'Restore from a Backup',bkImportHint:'Restoring replaces the data you have now with the data in the file.',bkSaved:'Backup saved',bkFail:'Could not open or save the file',bkRestored:'Your data has been restored',bkBad:'This file is not a backup from My Expenses',bkOffer:'Did you uninstall the app before? You can restore your data from a backup.',
+  title:'My Expenses',myBal:'My Current Balance',hello:'Hello',noname:'Add your name in Settings',receive:'Receive Money',pay:'Pay Money',reports:'Financial Reports',edit:'Edit an Amount',dayOps:'Operations on this date',notice:'Notice',noticeText:['The app does not need the internet, and your data is saved on this device only and is not sent to anyone else.'],fbTitle:'Feedback and Suggestions',design:'Design',showBal:'Show balance',hideBal:'Hide balance',hidden:'Balance hidden',digitsOnly:'Numbers only, please',more:'Show More Operations (%)',shown:'Showing % of #',prefs:'Settings',purpose:'Purpose of the App',about:'About',
+  currency:'Currency',dinar:'Dinar',other:'Other Currency',amount:'Amount',curType:'Currency',rate:'Exchange Rate (Dinars per Unit)',local:'Amount in Local Currency (IQD)',kind:'Category',kindPh:'Type to search, e.g. maintenance',kindIn:'Type of Amount Received',kindPhIn:'Type to search, e.g. salary',desc:'Description or Note',save:'Save',back:'Back to Main Menu',
+  addNew:'Add “%” as a new category',addHint:'If the category is missing, type its name and choose “Add as a new category”.',pickCur:'Choose Currency',
+  saved:'Saved',needAmt:'Enter the amount',needCat:'Choose a category from the list',needCur:'Choose the currency',needRate:'Enter the exchange rate',
+  name:'Name',rates:'Exchange Rates',ratesHint:'Used to work out the dinar amount when you receive or pay in another currency.',
+  opType:'Operation Type',inc:'Money Received',exp:'Money Paid',opDate:'Choose the operation date',pickOp:'Choose the operation to edit',noOps:'No operations on this day.',newAmt:'New Amount',current:'Current Amount',needPick:'Choose an operation first',
+  balance:'My Current Balance',period:'Period',p24:'24 Hours',pw:'Week',pm:'Month',py:'Year',pc:'Custom',from:'From',to:'To',pickDate:'Choose the operation date.',dmy:'dd/mm/yyyy',
+  view:'Report',vAll:'All Movements',vOut:'Expenses Report',vIn:'Income Report',totIn:'Income',totOut:'Expenses',net:'Net',byCat:'By Category',ops:'Operations',none:'No operations in this period.',
+  local1:'The app does not need the internet, and your data is saved on this device only.',connecting:'Connecting to storage…',err:'Could not save, please try again',
+  purposeText:['As the head of a family, or simply as a member of society, I often found myself wondering where all my money had gone. It seemed to disappear faster than I expected, and I could never quite remember what I had spent it on.','I built this simple app to answer that question. It keeps a clear record of every amount you receive and spend, and turns it into easy reports by category, so you always know where your money goes and stay in control of your finances.'],
+  aboutText:['My Expenses, version %.','This free app was designed and programmed by Engineer Firas Abbas Hamza using AI.'],
+  contact:'We are glad to hear your feedback and suggestions. You can email us at the following address:',
+  cur:'IQD',ver:'v'}
+};
+
+const S = {screen:'home', lang:'ar', ready:false, mode:'', txs:[], cats:[], settings:{name:'',rates:{}}, form:{}, rep:{p:'pm',v:'vAll',from:'',to:'',n:20}, ed:{type:'in',date:'',id:''}};
+const app=document.getElementById('app');
+const t=k=>T[S.lang][k];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayOf=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=n=>Math.round(n||0).toLocaleString('en-US')+' '+t('cur');
+const fdt=ts=>{const d=new Date(ts),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+'  '+p(d.getHours())+':'+p(d.getMinutes())};
+const fmtF=(n,c)=>(+n||0).toLocaleString('en-US',{maximumFractionDigits:2})+' '+c;
+const norm=s=>String(s).toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const curName=c=>{const x=CUR.find(r=>r[0]===c);return x?(S.lang==='ar'?x[1]:x[2]):c};
+
+function catsFor(type){
+ const b=(type==='in'?IN:OUT).map((c,i)=>({no:i+1,name:S.lang==='ar'?c[0]:c[1],ar:c[0]}));
+ const extra=S.cats.filter(c=>c.type===type).sort((a,b)=>a.ts-b.ts).map((c,i)=>({no:b.length+i+1,name:c.name,ar:c.name}));
+ return b.concat(extra);
+}
+const ALIAS={'شحن بطاقة مصرفية':'شحن مبلغ إلى بطاقة مصرفية','دَين':'تسديد دَين','دفع أقساط سلفة':'دفع قسط سلفة','دفع أقساط قرض بنك':'دفع قسط قرض بنك','دفع أقساط عقار':'دفع قسط عقار','إنترنت':'اشتراك إنترنت','رصيد موبايل':'شراء رصيد موبايل','شراء عقار':'شراء عقار أو بناية'};
+function catLabel(tx){
+ const all=catsFor(tx.type),k=ALIAS[tx.cat]||tx.cat;const m=all.find(c=>c.ar===k);return m?m.name:tx.cat;
+}
+
+/* ---------- storage ---------- */
+const LK='masarifi.v1';
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LK)||'{}');S.txs=d.txs||[];S.cats=d.cats||[];S.settings=Object.assign({name:'',rates:{}},d.settings||{})}catch(e){}}
+function backupJson(){return JSON.stringify({app:'masarifi',version:VERSION,savedAt:new Date().toISOString(),txs:S.txs,cats:S.cats,settings:S.settings})}
+function saveLocal(){localStorage.setItem(LK,JSON.stringify({txs:S.txs,cats:S.cats,settings:S.settings}))}
+/* ---------- iPhone / web: backups ---------- */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const INSTALLED=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const lsGet=k=>+(localStorage.getItem(LK+k)||0);
+const lsSet=(k,v)=>{try{localStorage.setItem(LK+k,String(v))}catch(e){}};
+/* .chg = time of the oldest change that is not in a backup yet (0 = none) */
+function markChanged(){if(!lsGet('.chg'))lsSet('.chg',Date.now())}
+function needBackup(){const c=lsGet('.chg');return S.txs.length>0&&c>0&&Date.now()-c>=7*86400000}
+function backupDone(){lsSet('.bk',Date.now());lsSet('.chg',0);toast(t('bkSaved'));render()}
+async function exportBackup(){
+ const name='masarifi-backup-'+today()+'.json',file=new File([backupJson()],name,{type:'application/json'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file]});backupDone();return}
+  catch(e){if(e&&e.name==='AbortError')return}
+ }
+ try{
+  const a=document.createElement('a'),u=URL.createObjectURL(file);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),60000);backupDone();
+ }catch(e){toast(t('bkFail'))}
+}
+function importBackup(){
+ const i=document.createElement('input');i.type='file';i.accept='.json,application/json,text/plain';i.hidden=true;
+ i.addEventListener('change',async()=>{const f=i.files[0];i.remove();if(!f)return;let x;try{x=await f.text()}catch(e){toast(t('bkFail'));return}restore(x)});
+ i.addEventListener('cancel',()=>i.remove());
+ document.body.append(i);i.click();
+}
+async function put(kind,obj){
+ {
+  const old=[S.txs.slice(),S.cats.slice(),S.settings];
+  if(kind==='tx'){const i=S.txs.findIndex(x=>x.id===obj.id);i<0?S.txs.push(obj):S.txs[i]=obj}
+  else if(kind==='cat')S.cats.push(obj);else S.settings=obj;
+  try{saveLocal()}catch(e){[S.txs,S.cats,S.settings]=old;throw e}
+  markChanged();
+ }
+}
+function initStore(){
+ S.mode='local';loadLocal();
+ try{const l=localStorage.getItem(LK+'.lang');if(l)S.lang=l}catch(e){}
+ S.ready=true;S.note='local1';render();
+}
+/* re-render screens that only show data, never a form someone is typing in */
+function softRender(){if(['home','reports','about','purpose'].includes(S.screen))render();else if(S.screen==='edit')renderEditList()}
+
+/* ---------- toast ---------- */
+/* current balance is hidden; the eye shows it for 10 seconds */
+let balT;
+function balTxt(){const v=S.txs.reduce((s,x)=>s+(x.type==='in'?x.iqd:-x.iqd),0);return S.showBal?`<bdi>${esc(fmt(v))}</bdi>`:`<span class="mask" aria-label="${esc(t('hidden'))}">••••••</span>`}
+function eyeBtn(){return `<button type="button" class="eye" data-eye aria-pressed="${S.showBal?'true':'false'}" aria-label="${esc(t(S.showBal?'hideBal':'showBal'))}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${S.showBal?'':'<path d="M4 4l16 16"/>'}</svg></button>`}
+function toggleBal(){clearTimeout(balT);S.showBal=!S.showBal;if(S.showBal)balT=setTimeout(()=>{S.showBal=false;softBal()},10000);softBal()}
+function softBal(){document.querySelectorAll('.balbtn b,.balv b').forEach(e=>e.innerHTML=balTxt());document.querySelectorAll('[data-eye]').forEach(e=>e.outerHTML=eyeBtn())}
+let tt;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+
+/* ---------- screens ---------- */
+function header(title){return `<div class="top"><h2>${esc(title)}</h2></div>`}
+function backBtn(){return `<button data-go="home">${esc(t('back'))}</button>`}
+
+function home(){
+ const items=[['receive',t('receive')+' ('+t('totIn')+')'],['pay',t('pay')+' ('+t('totOut')+')'],['edit',t('edit')],['reports',t('reports')],['prefs',t('prefs')],['about',t('about')]];
+ return `<div class="top"><h1>${esc(t('title'))}</h1></div>${needBackup()?`<div class="note remind">${esc(t('bkRemind'))}<button type="button" data-bk="export">${esc(t('bkSaveWeb'))}</button></div>`:''}
+ <nav class="menu"><div class="balrow"><button data-go="reports" class="balbtn"><span>${esc(t('myBal'))}</span><b>${balTxt()}</b></button>${eyeBtn()}</div>${items.map((x,i)=>`<button data-go="${x[0]}">${esc(x[1])}</button>`).join('')}</nav>
+ ${langBar()}`;
+}
+
+function money(type){
+ const f=S.form;
+ const other=f.curMode==='other';
+ const kind=` <label class="f" for="catq">${esc(t(type==='in'?'kindIn':'kind'))}</label>
+ <div class="pick"><input id="catq" autocomplete="off" placeholder="${esc(t(type==='in'?'kindPhIn':'kindPh'))}" value="${esc(f.catq||'')}"><div class="plist" id="plist" role="listbox"></div></div>
+ <div class="hint">${esc(t('addHint'))}</div>
+`;
+ return `${header(type==='in'?t('receive'):t('pay'))}
+ <form id="mf" novalidate>
+ ${kind}
+ <label class="f">${esc(t('currency'))}</label>
+ <div class="seg"><label><input type="radio" name="curMode" id="cm-d" value="dinar" ${!other?'checked':''}>${esc(t('dinar'))}</label><label><input type="radio" name="curMode" id="cm-o" value="other" ${other?'checked':''}>${esc(t('other'))}</label></div>
+ ${!other?`<label class="f" for="amt">${esc(t('amount'))} (${esc(t('dinar'))})</label><input id="amt" type="text" class="num" inputmode="decimal" autocomplete="off" value="${esc(grp(f.amt||''))}">`:
+ `<div class="row"><div><label class="f" for="amt">${esc(t('amount'))}</label><input id="amt" type="text" class="num" inputmode="decimal" autocomplete="off" value="${esc(grp(f.amt||''))}"></div>
+  <div><label class="f" for="cur">${esc(t('curType'))}</label><select id="cur"><option value="">${esc(t('pickCur'))}</option>${CUR.map(c=>`<option value="${c[0]}" ${f.cur===c[0]?'selected':''}>${esc(S.lang==='ar'?c[1]:c[2])}</option>`).join('')}</select></div></div>
+  <label class="f" for="rate">${esc(t('rate'))}</label><input id="rate" type="text" class="num" inputmode="decimal" autocomplete="off" value="${esc(grp(f.rate||''))}">
+  <label class="f" for="loc">${esc(t('local'))}</label><input id="loc" readonly value="">`}
+ <label class="f" for="desc">${esc(t('desc'))}</label><textarea id="desc">${esc(f.desc||'')}</textarea>
+ <div class="actions"><button class="pri" type="submit" ${S.ready?'':'disabled'}>${esc(t('save'))}</button>${backBtn()}</div>
+ </form>`;
+}
+
+function prefs(){
+ const r=S.settings.rates||{};
+ return `${header(t('prefs'))}<form id="pf" novalidate>
+ <h3>${esc(t('rates'))}</h3><div class="hint" style="margin-bottom:10px">${esc(t('ratesHint'))}</div>
+ <div class="rates">${CUR.map(c=>`<div class="r"><label for="r-${c[0]}">${esc(S.lang==='ar'?c[1]:c[2])}</label><input id="r-${c[0]}" type="text" class="num" inputmode="decimal" autocomplete="off" value="${esc(grp(r[c[0]]??''))}" placeholder="${esc(t('dinar'))}"></div>`).join('')}</div>
+ <div class="actions"><button class="pri" type="submit" ${S.ready?'':'disabled'}>${esc(t('save'))}</button>${backBtn()}</div></form>${backupBox()}`;
+}
+function backupBox(){
+ const last=lsGet('.bk');
+ return `<section class="bk"><h3>${esc(t('bkTitle'))}</h3><div class="hint">${esc(t('bkHintWeb'))}</div>
+ <h4>${esc(t('bkSave'))}</h4><div class="bkrow"><button type="button" data-bk="export">${esc(t('bkSaveWeb'))}</button></div>
+ <div class="hint">${esc(t('bkSaveHint'))}</div><div class="hint">${last?esc(t('bkLast')).replace('%','<bdi>'+esc(fdt(last))+'</bdi>'):esc(t('bkNever'))}</div>
+ <h4>${esc(t('bkLoad'))}</h4><div class="bkrow"><button type="button" data-bk="import">${esc(t('bkLoadWeb'))}</button></div>
+ <div class="hint">${esc(t('bkLoadHint'))} ${esc(t('bkImportHint'))}</div></section>`;
+}
+/* shown in Safari on iPhone until the app is added to the Home Screen */
+function install(){
+ const share='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+ return `<div class="inst"><img src="icons/apple-touch-icon.png" alt=""><h1>${esc(t('insTitle'))}</h1>
+ <ol>${t('insSteps').map(x=>`<li><span>${esc(x).replace('~',share)}</span></li>`).join('')}</ol>
+ <div class="note">${esc(t('insWarn'))}</div>
+ <button type="button" class="skip" id="insskip">${esc(t('insSkip'))}</button></div>${langBar()}`;
+}
+function langBar(){return `<div class="lang"><button data-lang="ar" class="${S.lang==='ar'?'on':''}">العربية</button><button data-lang="en" class="${S.lang==='en'?'on':''}">English</button></div>`}
+
+function edit(){
+ const e=S.ed;
+ return `${header(t('edit'))}
+ <label class="f">${esc(t('pickOp'))}</label>
+ <div class="seg"><label><input type="radio" name="etype" id="et-in" value="in" ${e.type==='in'?'checked':''}>${esc(t('inc'))}</label><label><input type="radio" name="etype" id="et-out" value="out" ${e.type==='out'?'checked':''}>${esc(t('exp'))}</label></div>
+ <label class="f" for="edate">${esc(t('opDate'))}</label>${dpick('edate',e.date)}
+ <label class="f" id="elistlbl" ${e.date?'':'hidden'}>${esc(t('dayOps'))}</label><div class="list" id="elist"></div>
+ <div id="eamt"></div>
+ <div class="actions"><button class="pri" id="esave" ${S.ready?'':'disabled'}>${esc(t('save'))}</button>${backBtn()}</div>`;
+}
+function renderEditList(){
+ const box=document.getElementById('elist');if(!box)return;
+ const e=S.ed;
+ const lb=document.getElementById('elistlbl');if(lb)lb.hidden=!e.date;
+ if(!e.date){box.innerHTML='';document.getElementById('eamt').innerHTML='';return}
+ const ops=S.txs.filter(x=>x.type===e.type&&dayOf(x.ts)===e.date).sort((a,b)=>a.ts-b.ts);
+ if(!ops.some(x=>x.id===e.id))e.id='';
+ box.innerHTML=ops.length?ops.map(x=>`<label class="item"><span style="display:flex;gap:10px;align-items:center"><input type="radio" name="eop" value="${esc(x.id)}" ${x.id===e.id?'checked':''}><span><span>${esc(catLabel(x))}</span><div class="d"><bdi>${esc(fdt(x.ts))}</bdi>${x.desc?' · '+esc(x.desc):''}</div></span></span><span class="a ${x.type}">${esc(x.cur==='IQD'?fmt(x.amt):fmtF(x.amt,curName(x.cur)))}</span></label>`).join(''):`<div class="empty">${esc(t('noOps'))}</div>`;
+ const sel=ops.find(x=>x.id===e.id);const a=document.getElementById('eamt');
+ const old=document.getElementById('enew'),same=old&&old.dataset.id===(sel&&sel.id);
+ const keep=same?old.value:undefined,keepD=same?document.getElementById('edesc')?.value:undefined;
+ a.innerHTML=sel?`<label class="f" for="enew">${esc(t('newAmt'))} (${esc(sel.cur==='IQD'?t('dinar'):curName(sel.cur))})</label><input id="enew" data-id="${esc(sel.id)}" type="text" class="num" inputmode="decimal" autocomplete="off" value="${esc(keep??grp(sel.amt))}"><div class="hint">${esc(t('current'))}: ${esc(sel.cur==='IQD'?fmt(sel.amt):fmtF(sel.amt,curName(sel.cur))+' = '+fmt(sel.iqd))}</div>
+ <label class="f" for="edesc">${esc(t('desc'))}</label><textarea id="edesc">${esc(keepD??sel.desc??'')}</textarea>`:'';
+}
+
+function range(){
+ const r=S.rep,now=Date.now(),D=86400000;
+ if(r.p==='p24')return[now-D,now];if(r.p==='pw')return[now-7*D,now];if(r.p==='pm')return[now-30*D,now];if(r.p==='py')return[now-365*D,now];
+ const f=r.from?new Date(r.from+'T00:00:00').getTime():0,t2=r.to?new Date(r.to+'T23:59:59').getTime():now;return[f,t2];
+}
+function dpick(id,v){const show=v?v.split('-').reverse().join('/'):'';return `<div class="dpick"><input class="dshow" tabindex="-1" readonly aria-hidden="true" placeholder="${esc(t('dmy'))}" value="${esc(show)}"><input id="${id}" type="date" value="${esc(v)}" aria-label="${esc(t('dmy'))}"></div>`}
+function showDate(el){el.previousElementSibling.value=el.value.split('-').reverse().join('/')}
+function reports(){
+ const r=S.rep;
+ const all=S.txs;const bal=all.reduce((s,x)=>s+(x.type==='in'?x.iqd:-x.iqd),0);
+ const [a,b]=range();
+ const rows=all.filter(x=>x.ts>=a&&x.ts<=b&&(r.v==='vAll'||(r.v==='vIn'?x.type==='in':x.type==='out'))).sort((p,q)=>q.ts-p.ts);
+ const tin=rows.filter(x=>x.type==='in').reduce((s,x)=>s+x.iqd,0),tout=rows.filter(x=>x.type==='out').reduce((s,x)=>s+x.iqd,0);
+ const agg={};rows.forEach(x=>{const k=x.type+'|'+(ALIAS[x.cat]||x.cat);agg[k]=agg[k]||{type:x.type,name:catLabel(x),sum:0};agg[k].sum+=x.iqd});
+ const cats=Object.values(agg).sort((p,q)=>q.sum-p.sum);const mx=Math.max(1,...cats.map(c=>c.sum));
+ const P=[['p24',t('p24')],['pw',t('pw')],['pm',t('pm')],['py',t('py')],['pc',t('pc')]];
+ const V=[['vAll',t('vAll')],['vOut',t('vOut')],['vIn',t('vIn')]];
+ return `${header(t('reports'))}
+ <div class="bal">${esc(t('balance'))}<div class="balv"><b>${balTxt()}</b>${eyeBtn()}</div></div>
+ <label class="f">${esc(t('view'))}</label>
+ <div class="seg">${V.map(v=>`<label><input type="radio" name="rv" id="rv-${v[0]}" value="${v[0]}" ${r.v===v[0]?'checked':''}>${esc(v[1])}</label>`).join('')}</div>
+ <label class="f">${esc(t('period'))}</label>
+ <div class="seg">${P.map(p=>`<label><input type="radio" name="rp" id="rp-${p[0]}" value="${p[0]}" ${r.p===p[0]?'checked':''}>${esc(p[1])}</label>`).join('')}</div>
+ ${r.p==='pc'?`<div class="row"><div><label class="f" for="rfrom">${esc(t('from'))}</label>${dpick('rfrom',r.from)}</div><div><label class="f" for="rto">${esc(t('to'))}</label>${dpick('rto',r.to)}</div></div>`:''}
+ <div id="rres"><div class="kpis">${r.v!=='vOut'?`<div>${esc(t('totIn'))}<b style="color:var(--in)">${esc(fmt(tin))}</b></div>`:''}${r.v!=='vIn'?`<div>${esc(t('totOut'))}<b style="color:var(--rose)">${esc(fmt(tout))}</b></div>`:''}${r.v==='vAll'?`<div>${esc(t('net'))}<b>${esc(fmt(tin-tout))}</b></div>`:''}</div>
+ ${cats.length?`<h3>${esc(t('byCat'))}</h3><div class="bars">${cats.map(c=>`<div class="bar ${c.type}"><div class="t"><span>${esc(c.name)}</span><span>${esc(fmt(c.sum))}</span></div><div class="track"><div class="fill" style="width:${(c.sum/mx*100).toFixed(1)}%"></div></div></div>`).join('')}</div>`:''}
+ <h3>${esc(t('ops'))}</h3>
+ <div class="list">${rows.length?rows.slice(0,r.n||20).map(x=>`<div class="item rep"><div class="h"><b>${esc(catLabel(x))}</b><span class="a ${x.type}"><bdi>${x.type==='in'?'+':'−'}${esc(fmt(x.iqd))}</bdi></span></div><div class="d"><bdi>${esc(fdt(x.ts))}</bdi></div>${x.cur!=='IQD'?`<div class="d"><bdi>${esc(fmtF(x.amt,curName(x.cur)))} × ${esc(x.rate)}</bdi></div>`:''}${x.desc?`<div class="d desc">${esc(x.desc)}</div>`:''}</div>`).join(''):`<div class="empty">${esc(t('none'))}</div>`}</div>
+ ${rows.length>(r.n||20)?`<div class="hint" style="text-align:center;margin-top:12px">${esc(t('shown').replace('%',Math.min(r.n||20,rows.length)).replace('#',rows.length))}</div><button type="button" id="rmore" style="width:100%;margin-top:8px">${esc(t('more').replace('%',Math.min(20,rows.length-(r.n||20))))}</button>`:''}</div>
+ <div class="actions">${backBtn()}</div>`;
+}
+function textScreen(title,paras){return `${header(title)}<div class="prose">${paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="actions">${backBtn()}</div>`}
+
+function render(){
+ document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';document.title=t('title');
+ const s=S.screen;let h='';
+ if(s==='install')h=install();else if(s==='home')h=home();else if(s==='receive')h=money('in');else if(s==='pay')h=money('out');else if(s==='prefs')h=prefs();
+ else if(s==='edit')h=edit();else if(s==='reports')h=reports();
+ else if(s==='purpose')h=textScreen(t('purpose'),t('purposeText'));
+ else if(s==='about')h=`<div class="top"><h2>${esc(t('title'))}</h2><span class="ver">${esc(t('ver'))} ${VERSION}</span></div>
+ <div class="prose"><h3>${esc(t('purpose'))}</h3>${t('purposeText').map(p=>`<p>${esc(p)}</p>`).join('')}
+ <h3>${esc(t('design'))}</h3><p>${esc(t('aboutText')[1])}</p>
+ <h3>${esc(t('notice'))}</h3>${t('noticeText').map(p=>`<p>${esc(p)}</p>`).join('')}
+ <h3>${esc(t('fbTitle'))}</h3><p>${esc(t('contact'))}</p><p dir="ltr" style="text-align:left"><a href="mailto:${MAIL}" style="color:var(--rose)" dir="ltr">${MAIL}</a></p></div>
+ <div class="actions">${backBtn()}</div>`;
+ app.innerHTML=(S.note&&s!=='install'&&!(S.note==='local1'&&S.screen==='about')?`<div class="note">${esc(t(S.note))}</div>`:'')+h;
+ if(s==='receive'||s==='pay')updLocal();
+ if(s==='edit')renderEditList();
+}
+function go(s){
+ try{if(s!=='home'&&!history.state?.sub)history.pushState({sub:1},'');else if(s==='home'&&history.state?.sub)history.back()}catch(e){}
+ S.screen=s;if(s==='reports'){S.rep.from='';S.rep.to='';S.rep.n=20}if(s==='edit'){S.ed.date='';S.ed.id=''}if(s==='receive'||s==='pay')S.form={curMode:'dinar'};render();try{scrollTo(0,0)}catch(e){}}
+
+/* ---------- money form ---------- */
+function mtype(){return S.screen==='receive'?'in':'out'}
+function updLocal(){
+ const l=document.getElementById('loc');if(!l)return;
+ const v=(+S.form.amt||0)*(+S.form.rate||0);l.value=v?fmt(v):'';
+}
+/* smart search: synonyms, Arabic prefixes and small spelling mistakes */
+const SYN=[
+ ['شراء طعام','اكل اكلات غذاء اغذيه خضار خضره فواكه فاكهه لحم لحوم دجاج سمك خبز صمون رز سوق مسواك مواد غذائيه'],
+ ['شراء ملابس','هدوم قماش احذيه حذاء قميص بنطلون'],
+ ['شراء مواد منزلية','تنظيف منظفات ادوات مطبخ صابون'],
+ ['شراء حاجات شخصية','اغراض شخصيه'],
+ ['شراء حاجات للعائلة','اغراض عائله اهل'],
+ ['شراء قرطاسية','دفاتر اقلام كتاب مكتبه'],
+ ['شراء جهاز','موبايل تلفون هاتف لابتوب حاسبه كمبيوتر تلفزيون ثلاجه مبرده سبلت'],
+ ['شراء مفروشات','اثاث موبيليا كنتور قنفات'],
+ ['شراء مجوهرات','ذهب خاتم قلاده'],
+ ['شراء دراجة','ماطور بايسكل'],
+ ['شراء عجلة','سياره سيارة'],
+ ['شراء عقار','بيت ارض شقه'],
+ ['شراء عملة','دولار صرف تصريف'],
+ ['دفع فاتورة كهرباء','كهرباء وطنيه'],
+ ['دفع كهرباء مولدة','مولده امبير امبيرات'],
+ ['دفع فاتورة ماء','مي ماي مياه'],
+ ['دفع فاتورة هاتف','تلفون ارضي'],
+ ['اشتراك إنترنت','نت واي فاي wifi'],
+ ['شراء رصيد موبايل','كارت شحن رصيد تلفون جوال اسيا زين كورك'],
+ ['إيجار دار','ايجار بيت سكن شقه كرايه'],
+ ['دفع قسط عقار','بيت'],
+ ['دفع قسط قرض بنك','مصرف دين'],
+ ['دفع قسط سلفة','دين'],
+ ['تسديد دَين','دين ديون تسديد سداد ارجاع رجوع فلوس مطلوب مديون debt'],
+ ['صيانة منزل','تصليح بيت سباك كهربائي'],
+ ['صيانة عجلة','تصليح سياره سيارة ميكانيك تواير بطاريه دهن'],
+ ['صيانة دراجة','تصليح ماطور بايسكل'],
+ ['تعبئة وقود','بنزين وقود كاز سولار محطه تعبئه تفويل fuel'],
+ ['شراء دواء','صيدليه علاج ادويه'],
+ ['طبيب','دكتور مستشفى تحليل تحاليل عياده اشعه سونار'],
+ ['حلاقة','حلاق صالون تجميل'],
+ ['أجور نقل','تكسي تاكسي باص كيا مواصلات كروه سايق'],
+ ['أجور دراسة','مدرسه جامعه كورس دروس خصوصي معهد'],
+ ['أجور خدمات','خدمه خدمات الكترونيه الكتروني اونلاين انترنت تطبيق اشتراك برنامج تصميم طباعه استنساخ مكتب service online'],
+ ['مصاريف خدمات للدولة','ضريبه رسوم معامله دائره حكومه'],
+ ['ترفيه','طلعه سفر نزهه'],
+ ['مصاريف فرح أو حزن','عرس زواج عزاء فاتحه'],
+ ['مصاريف مناسبة','عيد محرم رمضان'],
+ ['دفع واجب شرعي','زكاه خمس فطره'],
+ ['مصروف البيت','مصاريف بيت دار منزل البيت الدار الشهري شهريه household'],
+ ['إعطاء مبلغ لأحد أفراد العائلة','زوجتي زوجه اولاد ابني بنتي اهلي مصروف جيب'],
+ ['إعطاء هدية','هديه'],
+ ['تسليف','دين قرض اقراض'],
+ ['تبرع','صدقه خيرات'],
+ ['شحن مبلغ إلى بطاقة مصرفية','شحن بطاقه بطاقة كارت ماستر ماستركارد فيزا كي كارد كيكارد مصرف بنك تعبئه'],
+ ['إيداع في بنك','مصرف توفير ادخار'],
+ ['توفير سابق','ادخار رصيد'],
+ ['راتب','معاش'],
+ ['بيع ممتلكات','بيع'],
+ ['إنجاز عمل','شغل اجره عمل'],
+ ['استدانة','دين قرض'],
+ ['قرض بنك','مصرف'],
+ ['هدية أو مكافأة','عيديه هديه'],
+ ['استحصال دين','دين'],
+ ['مبلغ من عائلتي','اهلي ابوي امي'],
+ ['سحب من رصيدي','مصرف صراف ماستر كارد'],
+ ['بيع عملة','دولار صرف تصريف'],
+ ['استلام إيجار','ايجار كرايه']
+];
+const stem=w=>{for(const p of['وبال','بال','وال','لل','ال','و'])if(w.startsWith(p)&&w.length-p.length>=3)return w.slice(p.length);return w};
+const toks=str=>norm(str).replace(/[()،,.\-]/g,' ').split(/\s+/).filter(Boolean).map(stem);
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+function smartSearch(q,list){
+ if(/^\d+$/.test(q))return list.filter(c=>String(c.no)===q);
+ const qs=toks(q);
+ const scored=list.map(c=>{
+  const syn=(SYN.find(x=>c.ar.startsWith(x[0]))||['',''])[1];
+  const ct=toks(c.name+' '+c.ar+' '+syn);const whole=norm(c.name+' '+c.ar);
+  let sc=whole.includes(norm(q))?3:0;
+  for(const w of qs){let b=0;for(const x of ct){
+   if(x===w)b=Math.max(b,3);
+   else if(w.length>=2&&x.startsWith(w))b=Math.max(b,2);
+   else if(w.length>=4&&x.length>=4&&lev(w,x)<=(w.length>=6?2:1))b=Math.max(b,1);
+  }sc+=b}
+  return{c,sc};
+ }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc||a.c.no-b.c.no);
+ return scored.map(x=>x.c);
+}
+function showList(){
+ const box=document.getElementById('plist');if(!box)return;
+ const q=norm((S.form.catq||'').trim());const list=catsFor(mtype());
+ const hits=q?smartSearch(q,list):list;
+ let h=hits.map(c=>`<button type="button" data-cat="${c.no}"><span class="no">${c.no}</span><span>${esc(c.name)}</span></button>`).join('');
+ const raw=(S.form.catq||'').trim();
+ if(raw&&!hits.length&&!/^\d+$/.test(raw))h+=`<button type="button" class="add" data-add="1"><span class="no">+</span><span>${esc(t('addNew').replace('%',raw))}</span></button>`;
+ box.innerHTML=h;box.classList.toggle('on',!!h);
+}
+function hideList(){document.getElementById('plist')?.classList.remove('on')}
+async function saveMoney(){
+ const f=S.form,type=mtype();
+ const amt=+f.amt;if(!(amt>0))return toast(t('needAmt'));
+ let cur='IQD',rate=1;
+ if(f.curMode==='other'){cur=f.cur;if(!cur)return toast(t('needCur'));rate=+f.rate;if(!(rate>0))return toast(t('needRate'))}
+ if(!f.cat)return toast(t('needCat'));
+ const ts=Date.now();
+ const tx={id:'t'+ts+Math.random().toString(36).slice(2,6),type,cat:f.cat,cur,amt,rate,iqd:Math.round(amt*rate),desc:(f.desc||'').trim(),ts};
+ try{await put('tx',tx);toast(t('saved'));go('home')}catch(e){toast(t('err'))}
+}
+
+/* ---------- events ---------- */
+app.addEventListener('click',async e=>{
+ if(e.target.matches?.('.dpick input[type=date]')){if(!IOS)try{e.target.showPicker()}catch(x){}return}
+ if(e.target.closest('[data-eye]')){toggleBal();return}
+ const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+ const bk=e.target.closest('[data-bk]');if(bk){if(bk.dataset.bk==='export')exportBackup();else importBackup();return}
+ const l=e.target.closest('[data-lang]');if(l){S.lang=l.dataset.lang;try{localStorage.setItem(LK+'.lang',S.lang)}catch(x){}
+  if(S.ready){S.settings.lang=S.lang;try{saveLocal()}catch(x){}}
+  render();return}
+ const c=e.target.closest('[data-cat]');if(c){const m=catsFor(mtype()).find(x=>x.no===+c.dataset.cat);S.form.cat=m.ar;S.form.catq=m.no+'. '+m.name;document.getElementById('catq').value=S.form.catq;hideList();return}
+ const a=e.target.closest('[data-add]');if(a){
+  const name=(S.form.catq||'').trim();if(!name)return;
+  const cat={id:'c'+Date.now(),type:mtype(),name,ts:Date.now()};
+  try{await put('cat',cat);const m=catsFor(mtype()).find(x=>x.ar===name);S.form.cat=name;S.form.catq=(m?m.no+'. ':'')+name;document.getElementById('catq').value=S.form.catq;hideList();toast(t('saved'))}catch(x){toast(t('err'))}
+  return}
+ if(e.target.id==='insskip'){go('home');return}
+ if(e.target.id==='rmore'){S.rep.n=(S.rep.n||20)+20;render();return}
+ if(e.target.id==='esave'){
+  const sel=S.txs.find(x=>x.id===S.ed.id);if(!sel)return toast(t('needPick'));
+  const v=+cleanNum(document.getElementById('enew').value);if(!(v>0))return toast(t('needAmt'));
+  const nx=Object.assign({},sel,{amt:v,iqd:Math.round(v*(sel.rate||1)),desc:(document.getElementById('edesc')?.value||'').trim(),edited:Date.now()});
+  try{await put('tx',nx);toast(t('saved'));renderEditList()}catch(x){toast(t('err'))}
+  return}
+ if(!e.target.closest('.pick'))hideList();
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.pick'))hideList()});
+/* amounts: digits only (Arabic digits become 0-9), one decimal point */
+function cleanNum(s){s=String(s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0).replace(/\u066B/g,'.').replace(/[^0-9.]/g,'');const i=s.indexOf('.');return i<0?s:s.slice(0,i+1)+s.slice(i+1).replace(/\./g,'')}
+function grp(s){s=cleanNum(s);if(!s)return '';const i=s.indexOf('.'),a=i<0?s:s.slice(0,i),b=i<0?'':s.slice(i);return a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+b}
+document.addEventListener('input',e=>{const el=e.target;if(!el.classList||!el.classList.contains('num'))return;
+ if(IOS&&e.inputType==='insertText'&&e.data===','&&el.selectionStart>0){const p=el.selectionStart;el.value=el.value.slice(0,p-1)+'.'+el.value.slice(p);el.setSelectionRange(p,p)}
+ const v=el.value,caret=el.selectionStart==null?v.length:el.selectionStart;
+ const before=cleanNum(v.slice(0,caret)).length,c=grp(v);
+ if(/[^0-9.\u0660-\u0669\u06F0-\u06F9\u066B\u066C,،\s]/.test(v))toast(t('digitsOnly'));
+ if(v===c)return;el.value=c;
+ let pos=0,k=0;while(pos<c.length&&k<before){if(c[pos]!==',')k++;pos++}
+ try{el.setSelectionRange(pos,pos)}catch(x){}},true);
+app.addEventListener('input',e=>{
+ const el=e.target,id=el.id;
+ if(S.screen==='receive'||S.screen==='pay'){
+  if(id==='amt'||id==='rate'){S.form[id]=cleanNum(el.value);updLocal()}
+  else if(id==='desc')S.form.desc=el.value;
+  else if(id==='catq'){S.form.catq=el.value;S.form.cat='';showList()}
+ }
+ if(S.screen==='reports'&&(id==='rfrom'||id==='rto')){S.rep[id==='rfrom'?'from':'to']=el.value;S.rep.n=20;showDate(el);const x=document.createElement('template');x.innerHTML=reports();document.getElementById('rres').replaceWith(x.content.getElementById('rres'))}
+});
+app.addEventListener('focusin',e=>{if(e.target.id==='catq')showList()});
+app.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.name==='curMode'){S.form.curMode=el.value;if(el.value==='dinar'){S.form.cur='';S.form.rate=''}render()}
+ else if(el.id==='cur'){S.form.cur=el.value;const r=(S.settings.rates||{})[el.value];if(r){S.form.rate=String(r)}render()}
+ else if(el.name==='rv'){S.rep.v=el.value;S.rep.from='';S.rep.to='';S.rep.n=20;if(el.value==='vOut')S.rep.p='p24';render()}
+ else if(el.name==='rp'){S.rep.p=el.value;S.rep.from='';S.rep.to='';S.rep.n=20;render()}
+ else if(el.name==='etype'){S.ed.type=el.value;S.ed.id='';renderEditList()}
+ else if(el.id==='edate'){S.ed.date=el.value;S.ed.id='';showDate(el);renderEditList()}
+ else if(el.name==='eop'){S.ed.id=el.value;renderEditList()}
+});
+app.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(e.target.id==='mf')return saveMoney();
+ if(e.target.id==='pf'){
+  const rates={};CUR.forEach(c=>{const v=+cleanNum(document.getElementById('r-'+c[0]).value);if(v>0)rates[c[0]]=v});
+  const s=Object.assign({},S.settings,{rates,lang:S.lang});
+  try{await put('settings',s);S.settings=s;toast(t('saved'));go('home')}catch(x){toast(t('err'))}
+ }
+});
+app.addEventListener('keydown',e=>{if(e.target.id==='catq'&&e.key==='Enter'){e.preventDefault();const b=document.querySelector('#plist button');if(b)b.click()}});
+
+/* ---------- restore ---------- */
+function restore(text){
+ let d;try{d=JSON.parse(text)}catch(e){d=null}
+ if(!d||typeof d!=='object'||!Array.isArray(d.txs)){toast(t('bkBad'));return}
+ const ty=x=>x&&(x.type==='in'||x.type==='out');
+ const txs=d.txs.filter(x=>ty(x)&&x.id&&+x.ts>0).map(x=>Object.assign({},x,{id:String(x.id),ts:+x.ts,amt:+x.amt||0,rate:+x.rate||1,iqd:+x.iqd||0,cat:String(x.cat??''),cur:String(x.cur||'IQD'),desc:String(x.desc??'')}));
+ const cats=(Array.isArray(d.cats)?d.cats:[]).filter(x=>ty(x)&&x.name).map(x=>Object.assign({},x,{name:String(x.name)}));
+ if((S.txs.length||S.cats.length)&&!confirm(t('bkConfirm').replace('%',txs.length).replace('#',S.txs.length)))return;
+ const old=[S.txs,S.cats,S.settings];
+ S.txs=txs;S.cats=cats;S.settings=Object.assign({name:'',rates:{}},d.settings&&typeof d.settings==='object'?d.settings:{});
+ try{saveLocal()}catch(e){[S.txs,S.cats,S.settings]=old;toast(t('err'));return}
+ if(T[S.settings.lang]){S.lang=S.settings.lang;lsSet('.lang',S.lang)}
+ lsSet('.chg',0);go('home');toast(t('bkRestored'));
+}
+
+/* ---------- start ---------- */
+/* follow the iPhone text size setting (100% to 130%), like the Android app */
+function textSize(){
+ if(!IOS)return;
+ const p=document.createElement('span');p.style.cssText='font:-apple-system-body;position:absolute;visibility:hidden';document.body.append(p);
+ const k=Math.max(1,Math.min(parseFloat(getComputedStyle(p).fontSize)/17||1,1.3));p.remove();app.style.zoom=k===1?'':k;
+}
+try{if(history.state?.sub)history.replaceState(null,'')}catch(e){}
+addEventListener('popstate',()=>{if(S.screen!=='home'&&!history.state?.sub){S.screen='home';render()}});
+addEventListener('storage',e=>{if(e.key===LK){loadLocal();softRender()}});
+if(IOS&&!INSTALLED)S.screen='install';
+textSize();
+initStore();
+try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
+/* offline copy; a new version is picked up when the app is opened again */
+if('serviceWorker'in navigator&&isSecureContext){
+ const had=!!navigator.serviceWorker.controller;let fresh=false;
+ const apply=()=>{if(fresh&&S.screen==='home')location.reload()};
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){fresh=true;if(document.hidden)apply()}});
+ navigator.serviceWorker.register('sw.js').then(reg=>{
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)apply();else{textSize();reg.update().catch(()=>{})}});
+ }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
