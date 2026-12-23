@@ -1,6 +1,6 @@
 /* Keeps a full copy of the app on the phone so it opens without internet.
    Change CACHE whenever any file changes, otherwise phones keep the old copy. */
-const CACHE = 'masarifi-2.4-bcab5b2e';
+const CACHE = 'masarifi-2.5-654b0af3';
 const FILES = [
   './',
   'fonts.css',

@@ -132,6 +132,10 @@ main{padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-ins
 .inst .skip{background:none;border:0;color:var(--mute);text-decoration:underline;width:100%}
 .remind{margin:12px 0 16px}
 .remind button{width:100%;margin-top:10px}
+.delw{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,143,163,.16);border:1px solid var(--rose);color:var(--ink);font-weight:700;text-align:center;line-height:1.6}
+button.pri.danger{background:var(--rose);color:#1a0f1f}
+.nodp .dpick .dshow{display:none}
+.nodp .dpick input[type=date]{position:static;opacity:1;-webkit-appearance:auto;appearance:auto}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
@@ -140,7 +144,7 @@ main{padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-ins
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
-const VERSION = '2.4';
+const VERSION = '2.5';
 const MAIL = 'firasabbas@gmail.com';
 const IN = [
  ['توفير سابق (رصيد متوفر)','Previous Savings (Available Balance)'],
@@ -217,7 +221,7 @@ const T = {
   title:'تطبيق مصاريفي',myBal:'رصيدي المالي الحالي',hello:'مرحباً',noname:'ضع اسمك في الإعدادات',receive:'استلام مبلغ',pay:'دفع مبلغ',reports:'تقارير مالية',edit:'تعديل مبلغ',dayOps:'العمليات في هذا التاريخ',notice:'تنويه',noticeText:['التطبيق لا يحتاج إلى إنترنت، والبيانات مشفّرة ومحفوظة على هذا الجهاز فقط، ولا يتم إرسالها إلى أي جهة أخرى.'],fbTitle:'الملاحظات والاقتراحات',design:'التصميم',showBal:'إظهار الرصيد',hideBal:'إخفاء الرصيد',hidden:'الرصيد مخفي',digitsOnly:'أدخل أرقاماً فقط',more:'عرض المزيد من العمليات (%)',shown:'معروض % من أصل #',prefs:'الإعدادات',purpose:'الغاية من التطبيق',about:'حول التطبيق',
   currency:'العملة',dinar:'دينار',other:'عملة أخرى',amount:'المبلغ',curType:'نوع العملة',rate:'سعر الصرف (كم دينار للواحد)',local:'المبلغ بالعملة المحلية (دينار)',kind:'نوع المبلغ',kindPh:'اكتب للبحث، مثلاً: صيانة',kindIn:'نوع المبلغ المستلم',kindPhIn:'اكتب للبحث، مثلاً: راتب',desc:'الوصف أو الملاحظة',save:'خزن',back:'عودة للقائمة الرئيسية',
   addNew:'إضافة «%» كباب جديد',addHint:'إذا لم تجد الباب، اكتب اسمه واختر «إضافة كباب جديد».',pickCur:'اختر العملة',
-  saved:'تم الخزن',needAmt:'اكتب المبلغ',needCat:'اختر نوع المبلغ من القائمة',needCur:'اختر نوع العملة',needRate:'اكتب سعر الصرف',
+  saved:'تم الخزن',delConfirm:'اضغط للحذف النهائي',delAsk:'المبلغ صفر، لذلك ستُحذف هذه العملية نهائياً. اضغط الزر أدناه مرة أخرى للتأكيد.',deleted:'تم حذف العملية',needAmt:'اكتب المبلغ',needCat:'اختر نوع المبلغ من القائمة',needCur:'اختر نوع العملة',needRate:'اكتب سعر الصرف',
   name:'الاسم',rates:'سعر التصريف',ratesHint:'يُستخدم في حساب المبلغ بالدينار عند الاستلام أو الدفع بعملة أخرى.',
   opType:'نوع العملية',inc:'استلام مبالغ',exp:'دفع مبالغ',opDate:'اختر تاريخ العملية',pickOp:'اختر العملية المراد تعديلها',noOps:'لا توجد عمليات في هذا اليوم.',newAmt:'المبلغ الجديد',current:'المبلغ الحالي',needPick:'اختر العملية أولاً',
   balance:'رصيدي الحالي',period:'الفترة',p24:'24 ساعة',pw:'أسبوع',pm:'شهر',py:'سنة',pc:'فترة محددة',from:'من',to:'إلى',pickDate:'اختر تاريخ العملية.',dmy:'يوم/شهر/سنة',
@@ -232,7 +236,7 @@ const T = {
   title:'My Expenses',myBal:'My Current Balance',hello:'Hello',noname:'Add your name in Settings',receive:'Receive Money',pay:'Pay Money',reports:'Financial Reports',edit:'Edit an Amount',dayOps:'Operations on this date',notice:'Notice',noticeText:['The app does not need the internet, and your data is encrypted, saved on this device only and not sent to anyone else.'],fbTitle:'Feedback and Suggestions',design:'Design',showBal:'Show balance',hideBal:'Hide balance',hidden:'Balance hidden',digitsOnly:'Numbers only, please',more:'Show More Operations (%)',shown:'Showing % of #',prefs:'Settings',purpose:'Purpose of the App',about:'About',
   currency:'Currency',dinar:'Dinar',other:'Other Currency',amount:'Amount',curType:'Currency',rate:'Exchange Rate (Dinars per Unit)',local:'Amount in Local Currency (IQD)',kind:'Category',kindPh:'Type to search, e.g. maintenance',kindIn:'Type of Amount Received',kindPhIn:'Type to search, e.g. salary',desc:'Description or Note',save:'Save',back:'Back to Main Menu',
   addNew:'Add “%” as a new category',addHint:'If the category is missing, type its name and choose “Add as a new category”.',pickCur:'Choose Currency',
-  saved:'Saved',needAmt:'Enter the amount',needCat:'Choose a category from the list',needCur:'Choose the currency',needRate:'Enter the exchange rate',
+  saved:'Saved',delConfirm:'Press to delete for good',delAsk:'The amount is zero, so this operation will be deleted for good. Press the button below again to confirm.',deleted:'Operation deleted',needAmt:'Enter the amount',needCat:'Choose a category from the list',needCur:'Choose the currency',needRate:'Enter the exchange rate',
   name:'Name',rates:'Exchange Rates',ratesHint:'Used to work out the dinar amount when you receive or pay in another currency.',
   opType:'Operation Type',inc:'Money Received',exp:'Money Paid',opDate:'Choose the operation date',pickOp:'Choose the operation to edit',noOps:'No operations on this day.',newAmt:'New Amount',current:'Current Amount',needPick:'Choose an operation first',
   balance:'My Current Balance',period:'Period',p24:'24 Hours',pw:'Week',pm:'Month',py:'Year',pc:'Custom',from:'From',to:'To',pickDate:'Choose the operation date.',dmy:'dd/mm/yyyy',
@@ -376,6 +380,7 @@ function importBackup(){
 const put=(kind,obj)=>inQueue(async()=>{
  const old=[S.txs.slice(),S.cats.slice(),S.settings];
  if(kind==='tx'){const i=S.txs.findIndex(x=>x.id===obj.id);i<0?S.txs.push(obj):S.txs[i]=obj}
+ else if(kind==='del')S.txs=S.txs.filter(x=>x.id!==obj.id);
  else if(kind==='cat')S.cats.push(obj);else S.settings=obj;
  try{await writeStore()}catch(e){[S.txs,S.cats,S.settings]=old;throw e}
  markChanged();
@@ -395,7 +400,7 @@ function balTxt(){const v=S.txs.reduce((s,x)=>s+(x.type==='in'?x.iqd:-x.iqd),0);
 function eyeBtn(){return `<button type="button" class="eye" data-eye aria-pressed="${S.showBal?'true':'false'}" aria-label="${esc(t(S.showBal?'hideBal':'showBal'))}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${S.showBal?'':'<path d="M4 4l16 16"/>'}</svg></button>`}
 function toggleBal(){clearTimeout(balT);S.showBal=!S.showBal;if(S.showBal)balT=setTimeout(()=>{S.showBal=false;softBal()},10000);softBal()}
 function softBal(){document.querySelectorAll('.balbtn b,.balv b').forEach(e=>e.innerHTML=balTxt());document.querySelectorAll('[data-eye]').forEach(e=>e.outerHTML=eyeBtn())}
-let tt;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+let tt;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),m.length>40?5000:2200)}
 
 /* ---------- screens ---------- */
 function header(title){return `<div class="top"><h2>${esc(title)}</h2></div>`}
@@ -460,24 +465,34 @@ function edit(){
  return `${header(t('edit'))}
  <label class="f">${esc(t('pickOp'))}</label>
  <div class="seg"><label><input type="radio" name="etype" id="et-in" value="in" ${e.type==='in'?'checked':''}>${esc(t('inc'))}</label><label><input type="radio" name="etype" id="et-out" value="out" ${e.type==='out'?'checked':''}>${esc(t('exp'))}</label></div>
+ <label class="f" for="enew">${esc(t('newAmt'))}<span id="ecur"></span></label><input id="enew" type="text" class="num" inputmode="decimal" autocomplete="off" value="${esc(e.nv||'')}"><div class="hint" id="ehint"></div>
+ <label class="f" for="edesc">${esc(t('desc'))}</label><textarea id="edesc">${esc(e.nd||'')}</textarea>
  <label class="f" for="edate">${esc(t('opDate'))}</label>${dpick('edate',e.date)}
  <label class="f" id="elistlbl" ${e.date?'':'hidden'}>${esc(t('dayOps'))}</label><div class="list" id="elist"></div>
- <div id="eamt"></div>
- <div class="actions"><button class="pri" id="esave" ${S.ready?'':'disabled'}>${esc(t('save'))}</button>${backBtn()}</div>`;
+ <div class="delw" id="edelw" ${e.del?'':'hidden'}>${esc(t('delAsk'))}</div>
+ <div class="actions"><button class="pri${e.del?' danger':''}" id="esave" ${S.ready?'':'disabled'}>${esc(t(e.del?'delConfirm':'save'))}</button>${backBtn()}</div>`;
+}
+function delMode(on){
+ const b=document.getElementById('esave'),w=document.getElementById('edelw');if(!b)return;
+ b.textContent=t(on?'delConfirm':'save');b.classList.toggle('danger',on);
+ if(w){w.hidden=!on;if(on)w.scrollIntoView({block:'center',behavior:'smooth'})}
+}
+function fillEdit(sel){
+ const e=S.ed,n=document.getElementById('enew'),d=document.getElementById('edesc'),c=document.getElementById('ecur'),hn=document.getElementById('ehint');if(!n)return;
+ if(sel){if(!e.dv){e.nv=grp(sel.amt);n.value=e.nv}if(!e.dd){e.nd=sel.desc||'';d.value=e.nd}
+  c.textContent=' ('+(sel.cur==='IQD'?t('dinar'):curName(sel.cur))+')';
+  hn.textContent=t('current')+': '+(sel.cur==='IQD'?fmt(sel.amt):fmtF(sel.amt,curName(sel.cur))+' = '+fmt(sel.iqd))}
+ else{if(!e.dv){e.nv='';n.value=''}if(!e.dd){e.nd='';d.value=''}c.textContent='';hn.textContent=''}
 }
 function renderEditList(){
  const box=document.getElementById('elist');if(!box)return;
  const e=S.ed;
  const lb=document.getElementById('elistlbl');if(lb)lb.hidden=!e.date;
- if(!e.date){box.innerHTML='';document.getElementById('eamt').innerHTML='';return}
+ if(!e.date){box.innerHTML='';fillEdit(null);return}
  const ops=S.txs.filter(x=>x.type===e.type&&dayOf(x.ts)===e.date).sort((a,b)=>a.ts-b.ts);
  if(!ops.some(x=>x.id===e.id))e.id='';
  box.innerHTML=ops.length?ops.map(x=>`<label class="item"><span style="display:flex;gap:10px;align-items:center"><input type="radio" name="eop" value="${esc(x.id)}" ${x.id===e.id?'checked':''}><span><span>${esc(catLabel(x))}</span><div class="d"><bdi>${esc(fdt(x.ts))}</bdi>${x.desc?' · '+esc(x.desc):''}</div></span></span><span class="a ${x.type}">${esc(x.cur==='IQD'?fmt(x.amt):fmtF(x.amt,curName(x.cur)))}</span></label>`).join(''):`<div class="empty">${esc(t('noOps'))}</div>`;
- const sel=ops.find(x=>x.id===e.id);const a=document.getElementById('eamt');
- const old=document.getElementById('enew'),same=old&&old.dataset.id===(sel&&sel.id);
- const keep=same?old.value:undefined,keepD=same?document.getElementById('edesc')?.value:undefined;
- a.innerHTML=sel?`<label class="f" for="enew">${esc(t('newAmt'))} (${esc(sel.cur==='IQD'?t('dinar'):curName(sel.cur))})</label><input id="enew" data-id="${esc(sel.id)}" type="text" class="num" inputmode="decimal" autocomplete="off" value="${esc(keep??grp(sel.amt))}"><div class="hint">${esc(t('current'))}: ${esc(sel.cur==='IQD'?fmt(sel.amt):fmtF(sel.amt,curName(sel.cur))+' = '+fmt(sel.iqd))}</div>
- <label class="f" for="edesc">${esc(t('desc'))}</label><textarea id="edesc">${esc(keepD??sel.desc??'')}</textarea>`:'';
+ const sel=ops.find(x=>x.id===e.id);if(e.del&&(!sel||sel.id!==e.del)){e.del=null;delMode(false)}fillEdit(sel);
 }
 
 function range(){
@@ -531,7 +546,7 @@ function render(){
 }
 function go(s){
  try{if(s!=='home'&&!history.state?.sub)history.pushState({sub:1},'');else if(s==='home'&&history.state?.sub)history.back()}catch(e){}
- S.screen=s;if(s==='reports'){S.rep.from='';S.rep.to='';S.rep.n=20}if(s==='edit'){S.ed.date='';S.ed.id=''}if(s==='receive'||s==='pay')S.form={curMode:'dinar'};render();try{scrollTo(0,0)}catch(e){}}
+ S.screen=s;if(s==='reports'){S.rep.from='';S.rep.to='';S.rep.n=20}if(s==='edit')S.ed={type:S.ed.type,date:'',id:'',nv:'',nd:'',dv:false,dd:false,del:null};if(s==='receive'||s==='pay')S.form={curMode:'dinar'};render();try{scrollTo(0,0)}catch(e){}}
 
 /* ---------- money form ---------- */
 function mtype(){return S.screen==='receive'?'in':'out'}
@@ -645,7 +660,7 @@ async function saveMoney(){
 
 /* ---------- events ---------- */
 app.addEventListener('click',async e=>{
- if(e.target.matches?.('.dpick input[type=date]')){if(!IOS)try{e.target.showPicker()}catch(x){}return}
+ if(e.target.matches?.('.dpick input[type=date]')){if(!IOS)try{e.target.showPicker()}catch(x){document.documentElement.classList.add('nodp')}return}
  if(e.target.closest('[data-eye]')){toggleBal();return}
  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
  const bk=e.target.closest('[data-bk]');if(bk){if(bk.dataset.bk==='export')exportBackup();else importBackup();return}
@@ -663,9 +678,15 @@ app.addEventListener('click',async e=>{
  if(e.target.id==='rmore'){S.rep.n=(S.rep.n||20)+20;render();return}
  if(e.target.id==='esave'){
   const sel=S.txs.find(x=>x.id===S.ed.id);if(!sel)return toast(t('needPick'));
-  const v=+cleanNum(document.getElementById('enew').value);if(!(v>0))return toast(t('needAmt'));
-  const nx=Object.assign({},sel,{amt:v,iqd:Math.round(v*(sel.rate||1)),desc:(document.getElementById('edesc')?.value||'').trim(),edited:Date.now()});
-  try{await put('tx',nx);toast(t('saved'));renderEditList()}catch(x){toast(t('err'))}
+  const e2=S.ed,raw=cleanNum(document.getElementById('enew').value),v=+raw;if(raw==='')return toast(t('needAmt'));
+  if(v===0){
+   if(e2.del!==sel.id){e2.del=sel.id;e2.delAt=Date.now();delMode(true);return}
+   if(Date.now()-e2.delAt<600)return;   /* a quick double tap is not a confirmation */
+   try{await put('del',sel);Object.assign(e2,{id:'',nv:'',nd:'',dv:false,dd:false,del:null});delMode(false);toast(t('deleted'));renderEditList()}catch(x){toast(t('err'))}
+   return}
+  e2.del=null;delMode(false);if(!(v>0))return toast(t('needAmt'));
+  const nx=Object.assign({},sel,{amt:v,iqd:Math.round(v*(sel.rate||1)),desc:document.getElementById('edesc').value.trim(),edited:Date.now()});
+  try{await put('tx',nx);e2.dv=e2.dd=false;toast(t('saved'));renderEditList()}catch(x){toast(t('err'))}
   return}
  if(!e.target.closest('.pick'))hideList();
 });
@@ -688,6 +709,7 @@ app.addEventListener('input',e=>{
   else if(id==='desc')S.form.desc=el.value;
   else if(id==='catq'){S.form.catq=el.value;S.form.cat='';showList()}
  }
+ if(S.screen==='edit'){if(id==='enew'){S.ed.nv=el.value;S.ed.dv=true;if(S.ed.del){S.ed.del=null;delMode(false)}}else if(id==='edesc'){S.ed.nd=el.value;S.ed.dd=true}}
  if(S.screen==='reports'&&(id==='rfrom'||id==='rto')){S.rep[id==='rfrom'?'from':'to']=el.value;S.rep.n=20;showDate(el);const x=document.createElement('template');x.innerHTML=reports();document.getElementById('rres').replaceWith(x.content.getElementById('rres'))}
 });
 app.addEventListener('focusin',e=>{if(e.target.id==='catq')showList()});
