@@ -74,7 +74,7 @@ input[readonly]{color:var(--rose);font-weight:700}
 .top+.menu{margin-top:16px}
 .bal{border:2px solid var(--rose);border-radius:16px;padding:16px;text-align:center;margin:8px 0 18px}
 .bal b{display:block;font:300 40px/1.1 "Inter Tight",sans-serif;margin-top:4px;direction:ltr}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.kpis{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:14px 0}
 .kpis div{background:var(--card);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--mute)}
 .kpis b{display:block;color:var(--ink);font:500 18px "Inter Tight",sans-serif;direction:ltr}
 .bars{display:grid;gap:8px;margin:10px 0 18px}
@@ -140,7 +140,7 @@ main{padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-ins
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
-const VERSION = '2.3';
+const VERSION = '2.4';
 const MAIL = 'firasabbas@gmail.com';
 const IN = [
  ['توفير سابق (رصيد متوفر)','Previous Savings (Available Balance)'],
@@ -212,9 +212,9 @@ const OUT = [
 const CUR = [['USD','دولار','US Dollar'],['EUR','يورو','Euro'],['TOMAN','تومان إيراني','Iranian Toman'],['TRY','ليرة تركية','Turkish Lira'],['SAR','ريال سعودي','Saudi Riyal'],['AED','درهم إماراتي','UAE Dirham'],['CNY','يوان صيني','Chinese Yuan'],['GBP','جنيه إسترليني (باوند)','Pound Sterling'],['EGP','جنيه مصري','Egyptian Pound']];
 
 const T = {
- ar:{bkHintWeb:'بياناتك محفوظة داخل التطبيق على هذا الجهاز فقط. إذا حذفت التطبيق من الشاشة الرئيسية تُحذف البيانات معه، لذلك احفظ نسخة احتياطية من وقت إلى آخر.',bkSaveWeb:'حفظ نسخة الآن',bkSaveHint:'اختر «حفظ في الملفات» لحفظها على الهاتف أو iCloud Drive، أو اختر Google Drive أو أي تطبيق آخر.',bkLoadWeb:'اختيار ملف النسخة',bkLoadHint:'تعمل أيضاً مع ملف النسخة الاحتياطية المحفوظ من تطبيق الأندرويد.',bkLast:'آخر نسخة احتياطية: %',bkNever:'لم تُحفظ نسخة احتياطية بعد',bkConfirm:'في هذا الملف % عملية. سيستبدل الاسترجاع البيانات الموجودة الآن (# عملية). هل تريد المتابعة؟',bkRemind:'مرّ أسبوع أو أكثر على تعديلات غير محفوظة في نسخة احتياطية.',
+ ar:{bkHintWeb:'بياناتك محفوظة داخل التطبيق على هذا الجهاز فقط. إذا حذفت التطبيق من الشاشة الرئيسية تُحذف البيانات معه، لذلك احفظ نسخة احتياطية من وقت إلى آخر. ملف النسخة مشفّر ولا يُقرأ عند فتحه مباشرة، لكن لا تشاركه مع أحد.',bkSaveWeb:'حفظ نسخة الآن',bkSaveHint:'اختر «حفظ في الملفات» لحفظها على الهاتف أو iCloud Drive، أو اختر Google Drive أو أي تطبيق آخر.',bkLoadWeb:'اختيار ملف النسخة',bkLoadHint:'تعمل أيضاً مع النسخ غير المشفّرة المحفوظة من تطبيق الأندرويد 2.3 أو أقدم.',bkAndroid:'هذا الملف مشفّر من تطبيق الأندرويد، ولا يمكن فتحه هنا',ldErr:'تعذّر فتح بياناتك المحفوظة، ولم يحذفها التطبيق. أغلق التطبيق وافتحه من جديد.',ldRetry:'إعادة المحاولة',noticePlain:'التطبيق لا يحتاج إلى إنترنت، والبيانات محفوظة على هذا الجهاز فقط، ولا يتم إرسالها إلى أي جهة أخرى.',bkLast:'آخر نسخة احتياطية: %',bkNever:'لم تُحفظ نسخة احتياطية بعد',bkConfirm:'في هذا الملف % عملية. سيستبدل الاسترجاع البيانات الموجودة الآن (# عملية). هل تريد المتابعة؟',bkRemind:'مرّ أسبوع أو أكثر على تعديلات غير محفوظة في نسخة احتياطية.',
   insTitle:'ثبّت «مصاريفي» على الآيفون',insSteps:['افتح هذه الصفحة في متصفح Safari.','اضغط زر المشاركة ~. إذا لم يظهر، فاضغط زر القائمة (…) بجانب عنوان الموقع أولاً، ثم «مشاركة».','مرّر القائمة إلى الأسفل واختر «إضافة إلى الشاشة الرئيسية».','إذا ظهر الخيار «فتح كتطبيق ويب» فاتركه مفعّلاً، ثم اضغط «إضافة».','افتح «مصاريفي» من أيقونته على الشاشة الرئيسية وابدأ التسجيل.'],insWarn:'سجّل مصاريفك من الأيقونة فقط، لأن ما يُسجَّل داخل Safari لا ينتقل إلى التطبيق المثبّت.',insSkip:'تجربة التطبيق هنا دون تثبيت',bkTitle:'النسخ الاحتياطي',bkHint:'يحفظ التطبيق نسخة تلقائية بعد كل تعديل في الملف % على الهاتف، وتبقى حتى لو حُذف التطبيق. ويمكنك أيضاً حفظ نسخة على Google Drive.',bkSave:'حفظ نسخة احتياطية',bkLoad:'استرجاع نسخة احتياطية',bkShare:'على Google Drive',bkExport:'على الهاتف',bkImport:'من الهاتف',bkImportDrive:'من Google Drive',bkNoDrive:'تطبيق Google Drive غير موجود على الهاتف، اختر مكاناً آخر',bkOfferBtn:'استرجاع من نسخة احتياطية',bkImportHint:'الاسترجاع يستبدل البيانات الموجودة الآن بالبيانات المحفوظة في الملف.',bkSaved:'تم حفظ النسخة الاحتياطية',bkFail:'تعذّر فتح الملف أو حفظه',bkRestored:'تم استرجاع بياناتك',bkBad:'هذا الملف ليس نسخة احتياطية من تطبيق مصاريفي',bkOffer:'هل حذفت التطبيق سابقاً؟ يمكنك استرجاع بياناتك من نسخة احتياطية.',
-  title:'تطبيق مصاريفي',myBal:'رصيدي المالي الحالي',hello:'مرحباً',noname:'ضع اسمك في الإعدادات',receive:'استلام مبلغ',pay:'دفع مبلغ',reports:'تقارير مالية',edit:'تعديل مبلغ',dayOps:'العمليات في هذا التاريخ',notice:'تنويه',noticeText:['التطبيق لا يحتاج إلى إنترنت، والبيانات محفوظة على هذا الجهاز فقط، ولا يتم إرسالها إلى أي جهة أخرى.'],fbTitle:'الملاحظات والاقتراحات',design:'التصميم',showBal:'إظهار الرصيد',hideBal:'إخفاء الرصيد',hidden:'الرصيد مخفي',digitsOnly:'أدخل أرقاماً فقط',more:'عرض المزيد من العمليات (%)',shown:'معروض % من أصل #',prefs:'الإعدادات',purpose:'الغاية من التطبيق',about:'حول التطبيق',
+  title:'تطبيق مصاريفي',myBal:'رصيدي المالي الحالي',hello:'مرحباً',noname:'ضع اسمك في الإعدادات',receive:'استلام مبلغ',pay:'دفع مبلغ',reports:'تقارير مالية',edit:'تعديل مبلغ',dayOps:'العمليات في هذا التاريخ',notice:'تنويه',noticeText:['التطبيق لا يحتاج إلى إنترنت، والبيانات مشفّرة ومحفوظة على هذا الجهاز فقط، ولا يتم إرسالها إلى أي جهة أخرى.'],fbTitle:'الملاحظات والاقتراحات',design:'التصميم',showBal:'إظهار الرصيد',hideBal:'إخفاء الرصيد',hidden:'الرصيد مخفي',digitsOnly:'أدخل أرقاماً فقط',more:'عرض المزيد من العمليات (%)',shown:'معروض % من أصل #',prefs:'الإعدادات',purpose:'الغاية من التطبيق',about:'حول التطبيق',
   currency:'العملة',dinar:'دينار',other:'عملة أخرى',amount:'المبلغ',curType:'نوع العملة',rate:'سعر الصرف (كم دينار للواحد)',local:'المبلغ بالعملة المحلية (دينار)',kind:'نوع المبلغ',kindPh:'اكتب للبحث، مثلاً: صيانة',kindIn:'نوع المبلغ المستلم',kindPhIn:'اكتب للبحث، مثلاً: راتب',desc:'الوصف أو الملاحظة',save:'خزن',back:'عودة للقائمة الرئيسية',
   addNew:'إضافة «%» كباب جديد',addHint:'إذا لم تجد الباب، اكتب اسمه واختر «إضافة كباب جديد».',pickCur:'اختر العملة',
   saved:'تم الخزن',needAmt:'اكتب المبلغ',needCat:'اختر نوع المبلغ من القائمة',needCur:'اختر نوع العملة',needRate:'اكتب سعر الصرف',
@@ -222,14 +222,14 @@ const T = {
   opType:'نوع العملية',inc:'استلام مبالغ',exp:'دفع مبالغ',opDate:'اختر تاريخ العملية',pickOp:'اختر العملية المراد تعديلها',noOps:'لا توجد عمليات في هذا اليوم.',newAmt:'المبلغ الجديد',current:'المبلغ الحالي',needPick:'اختر العملية أولاً',
   balance:'رصيدي الحالي',period:'الفترة',p24:'24 ساعة',pw:'أسبوع',pm:'شهر',py:'سنة',pc:'فترة محددة',from:'من',to:'إلى',pickDate:'اختر تاريخ العملية.',dmy:'يوم/شهر/سنة',
   view:'التقرير',vAll:'حركاتي المالية',vOut:'تقرير بالمصاريف',vIn:'تقرير بالواردات',totIn:'الواردات',totOut:'المصاريف',net:'الصافي',byCat:'حسب الباب',ops:'العمليات',none:'لا توجد عمليات في هذه الفترة.',
-  local1:'التطبيق لا يحتاج إلى إنترنت، والبيانات محفوظة على هذا الجهاز فقط.',connecting:'جاري الاتصال بالحفظ…',err:'حدث خطأ أثناء الخزن، حاول مرة أخرى',
+  local1:'التطبيق لا يحتاج إلى إنترنت، والبيانات محفوظة على هذا الجهاز فقط.',err:'حدث خطأ أثناء الخزن، حاول مرة أخرى',
   purposeText:['أنا كربّ أسرة أو كفرد من المجتمع أتساءل وأتعجب دوماً عن سبب نقصان نقودي بسرعة، لأني لا أذكر مصاريفي بدقة، ولا أعرف أين ذهبت نقودي.','هذا التطبيق البسيط يوثّق عملية صرف النقود بدقة، ويعطينا تقارير عن فقرات الصرفيات، حتى نكون على دراية بحركات حساباتنا المالية.'],
   aboutText:['تطبيق مصاريفي، النسخة %.','تم تصميم وبرمجة هذا التطبيق المجاني بواسطة المهندس فراس عباس حمزة باستخدام الذكاء الاصطناعي.'],
   contact:'يسعدنا وصول ملاحظاتك واقتراحاتك. يمكنك مراسلتنا على البريد الإلكتروني التالي:',
   cur:'د.ع',ver:'نسخة'},
- en:{bkHintWeb:'Your data is saved inside the app on this device only. Deleting the app from the Home Screen deletes the data with it, so save a backup from time to time.',bkSaveWeb:'Save a Backup Now',bkSaveHint:'Choose “Save to Files” to keep it on the phone or iCloud Drive, or choose Google Drive or any other app.',bkLoadWeb:'Choose a Backup File',bkLoadHint:'Backup files from the Android app work here too.',bkLast:'Last backup: %',bkNever:'No backup saved yet',bkConfirm:'This file has % operations. Restoring replaces the data you have now (# operations). Continue?',bkRemind:'You have changes from a week ago or more that are not in a backup.',
+ en:{bkHintWeb:'Your data is saved inside the app on this device only. Deleting the app from the Home Screen deletes the data with it, so save a backup from time to time. The backup file is encrypted and cannot be read by simply opening it, but do not share it with anyone.',bkSaveWeb:'Save a Backup Now',bkSaveHint:'Choose “Save to Files” to keep it on the phone or iCloud Drive, or choose Google Drive or any other app.',bkLoadWeb:'Choose a Backup File',bkLoadHint:'Unencrypted backups from the Android app 2.3 or older work here too.',bkAndroid:'This file was encrypted by the Android app and cannot be opened here',ldErr:'Your saved data could not be opened. The app has not deleted it. Close the app and open it again.',ldRetry:'Try Again',noticePlain:'The app does not need the internet, and your data is saved on this device only and is not sent to anyone else.',bkLast:'Last backup: %',bkNever:'No backup saved yet',bkConfirm:'This file has % operations. Restoring replaces the data you have now (# operations). Continue?',bkRemind:'You have changes from a week ago or more that are not in a backup.',
   insTitle:'Install My Expenses on iPhone',insSteps:['Open this page in Safari.','Tap the Share button ~. If you do not see it, tap the menu button (…) next to the address first, then “Share”.','Scroll down and choose “Add to Home Screen”.','If you see “Open as Web App”, leave it on, then tap “Add”.','Open the app from its Home Screen icon and start recording.'],insWarn:'Record your expenses from the icon only. Anything recorded inside Safari does not move to the installed app.',insSkip:'Try the app here without installing',bkTitle:'Backup',bkHint:'The app saves an automatic backup after every change to % on your phone, and it stays even if the app is uninstalled. You can also save a copy on Google Drive.',bkSave:'Save a Backup',bkLoad:'Restore a Backup',bkShare:'To Google Drive',bkExport:'To the Phone',bkImport:'From the Phone',bkImportDrive:'From Google Drive',bkNoDrive:'Google Drive is not installed on this phone, choose another place',bkOfferBtn:'Restore from a Backup',bkImportHint:'Restoring replaces the data you have now with the data in the file.',bkSaved:'Backup saved',bkFail:'Could not open or save the file',bkRestored:'Your data has been restored',bkBad:'This file is not a backup from My Expenses',bkOffer:'Did you uninstall the app before? You can restore your data from a backup.',
-  title:'My Expenses',myBal:'My Current Balance',hello:'Hello',noname:'Add your name in Settings',receive:'Receive Money',pay:'Pay Money',reports:'Financial Reports',edit:'Edit an Amount',dayOps:'Operations on this date',notice:'Notice',noticeText:['The app does not need the internet, and your data is saved on this device only and is not sent to anyone else.'],fbTitle:'Feedback and Suggestions',design:'Design',showBal:'Show balance',hideBal:'Hide balance',hidden:'Balance hidden',digitsOnly:'Numbers only, please',more:'Show More Operations (%)',shown:'Showing % of #',prefs:'Settings',purpose:'Purpose of the App',about:'About',
+  title:'My Expenses',myBal:'My Current Balance',hello:'Hello',noname:'Add your name in Settings',receive:'Receive Money',pay:'Pay Money',reports:'Financial Reports',edit:'Edit an Amount',dayOps:'Operations on this date',notice:'Notice',noticeText:['The app does not need the internet, and your data is encrypted, saved on this device only and not sent to anyone else.'],fbTitle:'Feedback and Suggestions',design:'Design',showBal:'Show balance',hideBal:'Hide balance',hidden:'Balance hidden',digitsOnly:'Numbers only, please',more:'Show More Operations (%)',shown:'Showing % of #',prefs:'Settings',purpose:'Purpose of the App',about:'About',
   currency:'Currency',dinar:'Dinar',other:'Other Currency',amount:'Amount',curType:'Currency',rate:'Exchange Rate (Dinars per Unit)',local:'Amount in Local Currency (IQD)',kind:'Category',kindPh:'Type to search, e.g. maintenance',kindIn:'Type of Amount Received',kindPhIn:'Type to search, e.g. salary',desc:'Description or Note',save:'Save',back:'Back to Main Menu',
   addNew:'Add “%” as a new category',addHint:'If the category is missing, type its name and choose “Add as a new category”.',pickCur:'Choose Currency',
   saved:'Saved',needAmt:'Enter the amount',needCat:'Choose a category from the list',needCur:'Choose the currency',needRate:'Enter the exchange rate',
@@ -237,7 +237,7 @@ const T = {
   opType:'Operation Type',inc:'Money Received',exp:'Money Paid',opDate:'Choose the operation date',pickOp:'Choose the operation to edit',noOps:'No operations on this day.',newAmt:'New Amount',current:'Current Amount',needPick:'Choose an operation first',
   balance:'My Current Balance',period:'Period',p24:'24 Hours',pw:'Week',pm:'Month',py:'Year',pc:'Custom',from:'From',to:'To',pickDate:'Choose the operation date.',dmy:'dd/mm/yyyy',
   view:'Report',vAll:'All Movements',vOut:'Expenses Report',vIn:'Income Report',totIn:'Income',totOut:'Expenses',net:'Net',byCat:'By Category',ops:'Operations',none:'No operations in this period.',
-  local1:'The app does not need the internet, and your data is saved on this device only.',connecting:'Connecting to storage…',err:'Could not save, please try again',
+  local1:'The app does not need the internet, and your data is saved on this device only.',err:'Could not save, please try again',
   purposeText:['As the head of a family, or simply as a member of society, I often found myself wondering where all my money had gone. It seemed to disappear faster than I expected, and I could never quite remember what I had spent it on.','I built this simple app to answer that question. It keeps a clear record of every amount you receive and spend, and turns it into easy reports by category, so you always know where your money goes and stay in control of your finances.'],
   aboutText:['My Expenses, version %.','This free app was designed and programmed by Engineer Firas Abbas Hamza using AI.'],
   contact:'We are glad to hear your feedback and suggestions. You can email us at the following address:',
@@ -268,9 +268,68 @@ function catLabel(tx){
 
 /* ---------- storage ---------- */
 const LK='masarifi.v1';
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LK)||'{}');S.txs=d.txs||[];S.cats=d.cats||[];S.settings=Object.assign({name:'',rates:{}},d.settings||{})}catch(e){}}
+/* The data is kept encrypted (AES-256-GCM) in IndexedDB. The key is created on this device,
+   is stored beside the data and cannot be exported. Versions up to 2.3 used plain localStorage. */
+const useData=d=>{S.txs=d.txs||[];S.cats=d.cats||[];S.settings=Object.assign({name:'',rates:{}},d.settings||{})};
+function idb(mode,work){return new Promise((ok,no)=>{
+ const o=indexedDB.open('masarifi',1);
+ o.onupgradeneeded=()=>o.result.createObjectStore('kv');
+ o.onerror=()=>no(o.error);
+ o.onsuccess=()=>{const d=o.result;let tx,out;
+  try{tx=d.transaction('kv',mode);work(tx.objectStore('kv'),v=>{out=v})}catch(e){d.close();no(e);return}
+  tx.oncomplete=()=>{d.close();ok(out)};
+  tx.onabort=()=>{d.close();no(tx.error||new Error('storage'))};
+ };
+})}
+/* iPhone can drop the storage connection while the app is in the background: try once more */
+const kv=(mode,work)=>idb(mode,work).catch(()=>idb(mode,work));
+const readKv=()=>kv('readonly',(s,out)=>{const r={};out(r);s.get('key').onsuccess=e=>{r.key=e.target.result};s.get('data').onsuccess=e=>{r.data=e.target.result}});
+async function makeKey(){
+ const fresh=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ return kv('readwrite',(s,out)=>{s.get('key').onsuccess=e=>{if(e.target.result)out(e.target.result);else{s.put(fresh,'key');out(fresh)}}});
+}
+async function unseal(key,d){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.iv},key,d.ct)))}
+let KEY=null;   /* null = this browser cannot encrypt */
+async function writeStore(){
+ const plain=JSON.stringify({txs:S.txs,cats:S.cats,settings:S.settings});
+ if(!KEY){localStorage.setItem(LK,plain);return}
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,new TextEncoder().encode(plain));
+ await kv('readwrite',s=>{s.put({iv,ct},'data')});
+ lsSet('.enc',1);chan?.postMessage('saved');
+}
+/* one save at a time, in order */
+let queue=Promise.resolve();
+const inQueue=f=>{const p=queue.then(f);queue=p.catch(()=>{});return p};
+const saveLocal=()=>inQueue(writeStore);
+/* another open copy of the app saved something: read it */
+let chan=null;
+try{chan=new BroadcastChannel('masarifi');chan.onmessage=()=>inQueue(async()=>{const r=await readKv();if(r.key&&r.data){useData(await unseal(r.key,r.data));softRender()}}).catch(()=>{})}catch(e){}
+/* old plain data joins the encrypted data; the newer edit of an operation wins */
+function merge(a,b){
+ const by=new Map((a.txs||[]).map(x=>[x.id,x]));
+ for(const x of b.txs||[]){const y=by.get(x.id);if(!y||(x.edited||0)>(y.edited||0))by.set(x.id,x)}
+ const ids=new Set((a.cats||[]).map(c=>c.id));
+ return{txs:[...by.values()],cats:(a.cats||[]).concat((b.cats||[]).filter(c=>!ids.has(c.id))),settings:Object.assign({},b.settings,a.settings)};
+}
+async function loadLocal(){
+ const raw=localStorage.getItem(LK),old=raw?JSON.parse(raw):null;
+ let r;
+ try{r=await readKv();KEY=r.key||await makeKey()}
+ catch(e){
+  KEY=null;
+  if(lsGet('.enc'))throw e;      /* encrypted data exists but cannot be reached now */
+  useData(old||{});return;
+ }
+ const cur=r.data?await unseal(KEY,r.data):null;
+ if(!old){useData(cur||{});return}
+ useData(merge(cur||{},old));
+ await saveLocal();
+ const back=await readKv(),chk=await unseal(back.key,back.data);
+ if(JSON.stringify(chk.txs)!==JSON.stringify(S.txs))throw new Error('move failed');
+ localStorage.removeItem(LK);    /* only after the encrypted copy was read back */
+}
 function backupJson(){return JSON.stringify({app:'masarifi',version:VERSION,savedAt:new Date().toISOString(),txs:S.txs,cats:S.cats,settings:S.settings})}
-function saveLocal(){localStorage.setItem(LK,JSON.stringify({txs:S.txs,cats:S.cats,settings:S.settings}))}
 /* ---------- iPhone / web: backups ---------- */
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const INSTALLED=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
@@ -280,8 +339,25 @@ const lsSet=(k,v)=>{try{localStorage.setItem(LK+k,String(v))}catch(e){}};
 function markChanged(){if(!lsGet('.chg'))lsSet('.chg',Date.now())}
 function needBackup(){const c=lsGet('.chg');return S.txs.length>0&&c>0&&Date.now()-c>=7*86400000}
 function backupDone(){lsSet('.bk',Date.now());lsSet('.chg',0);toast(t('bkSaved'));render()}
+/* Backup files are encrypted (AES-256-GCM) with this built-in key, so they open again after the app is
+   removed and added again. This code is public, so the key only stops casual reading of the file.
+   It is not the Android app's key; never put that one here.
+   File: {"app":"masarifi","enc":2,"iv":"...","data":"..."} (base64). Keep the key: old backups need it. */
+const BK={name:'AES-GCM',key:'fLZxV7vtrBe3wYdptYuQfq3JOKlnsqLQ8H3GHko36gc=',aad:new TextEncoder().encode('masarifi-iphone-backup-v1')};
+const b64=u=>{let s='';for(const x of new Uint8Array(u))s+=String.fromCharCode(x);return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const bkKey=()=>crypto.subtle.importKey('raw',unb64(BK.key),BK.name,false,['encrypt','decrypt']);
+async function sealBackup(text){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=await crypto.subtle.encrypt({name:BK.name,iv,additionalData:BK.aad},await bkKey(),new TextEncoder().encode(text));
+ return JSON.stringify({app:'masarifi',enc:2,iv:b64(iv),data:b64(ct)});
+}
+async function openBackup(d){
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:BK.name,iv:unb64(d.iv),additionalData:BK.aad},await bkKey(),unb64(d.data))));
+}
 async function exportBackup(){
- const name='masarifi-backup-'+today()+'.json',file=new File([backupJson()],name,{type:'application/json'});
+ let body;try{body=await sealBackup(backupJson())}catch(e){toast(t('bkFail'));return}
+ const name='masarifi-backup-'+today()+'.json',file=new File([body],name,{type:'application/json'});
  if(navigator.canShare&&navigator.canShare({files:[file]})){
   try{await navigator.share({files:[file]});backupDone();return}
   catch(e){if(e&&e.name==='AbortError')return}
@@ -297,18 +373,16 @@ function importBackup(){
  i.addEventListener('cancel',()=>i.remove());
  document.body.append(i);i.click();
 }
-async function put(kind,obj){
- {
-  const old=[S.txs.slice(),S.cats.slice(),S.settings];
-  if(kind==='tx'){const i=S.txs.findIndex(x=>x.id===obj.id);i<0?S.txs.push(obj):S.txs[i]=obj}
-  else if(kind==='cat')S.cats.push(obj);else S.settings=obj;
-  try{saveLocal()}catch(e){[S.txs,S.cats,S.settings]=old;throw e}
-  markChanged();
- }
-}
-function initStore(){
- S.mode='local';loadLocal();
- try{const l=localStorage.getItem(LK+'.lang');if(l)S.lang=l}catch(e){}
+const put=(kind,obj)=>inQueue(async()=>{
+ const old=[S.txs.slice(),S.cats.slice(),S.settings];
+ if(kind==='tx'){const i=S.txs.findIndex(x=>x.id===obj.id);i<0?S.txs.push(obj):S.txs[i]=obj}
+ else if(kind==='cat')S.cats.push(obj);else S.settings=obj;
+ try{await writeStore()}catch(e){[S.txs,S.cats,S.settings]=old;throw e}
+ markChanged();
+});
+async function initStore(){
+ try{const l=localStorage.getItem(LK+'.lang');if(T[l])S.lang=l}catch(e){}
+ try{await loadLocal()}catch(e){S.screen='loaderr';render();return}
  S.ready=true;S.note='local1';render();
 }
 /* re-render screens that only show data, never a form someone is typing in */
@@ -430,7 +504,7 @@ function reports(){
  <label class="f">${esc(t('period'))}</label>
  <div class="seg">${P.map(p=>`<label><input type="radio" name="rp" id="rp-${p[0]}" value="${p[0]}" ${r.p===p[0]?'checked':''}>${esc(p[1])}</label>`).join('')}</div>
  ${r.p==='pc'?`<div class="row"><div><label class="f" for="rfrom">${esc(t('from'))}</label>${dpick('rfrom',r.from)}</div><div><label class="f" for="rto">${esc(t('to'))}</label>${dpick('rto',r.to)}</div></div>`:''}
- <div id="rres"><div class="kpis">${r.v!=='vOut'?`<div>${esc(t('totIn'))}<b style="color:var(--in)">${esc(fmt(tin))}</b></div>`:''}${r.v!=='vIn'?`<div>${esc(t('totOut'))}<b style="color:var(--rose)">${esc(fmt(tout))}</b></div>`:''}${r.v==='vAll'?`<div>${esc(t('net'))}<b>${esc(fmt(tin-tout))}</b></div>`:''}</div>
+ <div id="rres"><div class="kpis">${r.v!=='vOut'?`<div>${esc(t('totIn'))}<b style="color:var(--in)">${esc(fmt(tin))}</b></div>`:''}${r.v!=='vIn'?`<div>${esc(t('totOut'))}<b style="color:var(--rose)">${esc(fmt(tout))}</b></div>`:''}</div>
  ${cats.length?`<h3>${esc(t('byCat'))}</h3><div class="bars">${cats.map(c=>`<div class="bar ${c.type}"><div class="t"><span>${esc(c.name)}</span><span>${esc(fmt(c.sum))}</span></div><div class="track"><div class="fill" style="width:${(c.sum/mx*100).toFixed(1)}%"></div></div></div>`).join('')}</div>`:''}
  <h3>${esc(t('ops'))}</h3>
  <div class="list">${rows.length?rows.slice(0,r.n||20).map(x=>`<div class="item rep"><div class="h"><b>${esc(catLabel(x))}</b><span class="a ${x.type}"><bdi>${x.type==='in'?'+':'−'}${esc(fmt(x.iqd))}</bdi></span></div><div class="d"><bdi>${esc(fdt(x.ts))}</bdi></div>${x.cur!=='IQD'?`<div class="d"><bdi>${esc(fmtF(x.amt,curName(x.cur)))} × ${esc(x.rate)}</bdi></div>`:''}${x.desc?`<div class="d desc">${esc(x.desc)}</div>`:''}</div>`).join(''):`<div class="empty">${esc(t('none'))}</div>`}</div>
@@ -442,13 +516,13 @@ function textScreen(title,paras){return `${header(title)}<div class="prose">${pa
 function render(){
  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';document.title=t('title');
  const s=S.screen;let h='';
- if(s==='install')h=install();else if(s==='home')h=home();else if(s==='receive')h=money('in');else if(s==='pay')h=money('out');else if(s==='prefs')h=prefs();
+ if(s==='loaderr')h=`<div class="note">${esc(t('ldErr'))}</div><button type="button" id="ldretry">${esc(t('ldRetry'))}</button>`;else if(s==='install')h=install();else if(s==='home')h=home();else if(s==='receive')h=money('in');else if(s==='pay')h=money('out');else if(s==='prefs')h=prefs();
  else if(s==='edit')h=edit();else if(s==='reports')h=reports();
  else if(s==='purpose')h=textScreen(t('purpose'),t('purposeText'));
  else if(s==='about')h=`<div class="top"><h2>${esc(t('title'))}</h2><span class="ver">${esc(t('ver'))} ${VERSION}</span></div>
  <div class="prose"><h3>${esc(t('purpose'))}</h3>${t('purposeText').map(p=>`<p>${esc(p)}</p>`).join('')}
  <h3>${esc(t('design'))}</h3><p>${esc(t('aboutText')[1])}</p>
- <h3>${esc(t('notice'))}</h3>${t('noticeText').map(p=>`<p>${esc(p)}</p>`).join('')}
+ <h3>${esc(t('notice'))}</h3><p>${esc(KEY?t('noticeText')[0]:t('noticePlain'))}</p>
  <h3>${esc(t('fbTitle'))}</h3><p>${esc(t('contact'))}</p><p dir="ltr" style="text-align:left"><a href="mailto:${MAIL}" style="color:var(--rose)" dir="ltr">${MAIL}</a></p></div>
  <div class="actions">${backBtn()}</div>`;
  app.innerHTML=(S.note&&s!=='install'&&!(S.note==='local1'&&S.screen==='about')?`<div class="note">${esc(t(S.note))}</div>`:'')+h;
@@ -555,7 +629,9 @@ function showList(){
  box.innerHTML=h;box.classList.toggle('on',!!h);
 }
 function hideList(){document.getElementById('plist')?.classList.remove('on')}
+let saving=false;
 async function saveMoney(){
+ if(saving)return;
  const f=S.form,type=mtype();
  const amt=+f.amt;if(!(amt>0))return toast(t('needAmt'));
  let cur='IQD',rate=1;
@@ -563,7 +639,8 @@ async function saveMoney(){
  if(!f.cat)return toast(t('needCat'));
  const ts=Date.now();
  const tx={id:'t'+ts+Math.random().toString(36).slice(2,6),type,cat:f.cat,cur,amt,rate,iqd:Math.round(amt*rate),desc:(f.desc||'').trim(),ts};
- try{await put('tx',tx);toast(t('saved'));go('home')}catch(e){toast(t('err'))}
+ saving=true;
+ try{await put('tx',tx);toast(t('saved'));go('home')}catch(e){toast(t('err'))}finally{saving=false}
 }
 
 /* ---------- events ---------- */
@@ -573,7 +650,7 @@ app.addEventListener('click',async e=>{
  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
  const bk=e.target.closest('[data-bk]');if(bk){if(bk.dataset.bk==='export')exportBackup();else importBackup();return}
  const l=e.target.closest('[data-lang]');if(l){S.lang=l.dataset.lang;try{localStorage.setItem(LK+'.lang',S.lang)}catch(x){}
-  if(S.ready){S.settings.lang=S.lang;try{saveLocal()}catch(x){}}
+  if(S.ready){S.settings.lang=S.lang;saveLocal().catch(()=>{})}
   render();return}
  const c=e.target.closest('[data-cat]');if(c){const m=catsFor(mtype()).find(x=>x.no===+c.dataset.cat);S.form.cat=m.ar;S.form.catq=m.no+'. '+m.name;document.getElementById('catq').value=S.form.catq;hideList();return}
  const a=e.target.closest('[data-add]');if(a){
@@ -581,6 +658,7 @@ app.addEventListener('click',async e=>{
   const cat={id:'c'+Date.now(),type:mtype(),name,ts:Date.now()};
   try{await put('cat',cat);const m=catsFor(mtype()).find(x=>x.ar===name);S.form.cat=name;S.form.catq=(m?m.no+'. ':'')+name;document.getElementById('catq').value=S.form.catq;hideList();toast(t('saved'))}catch(x){toast(t('err'))}
   return}
+ if(e.target.id==='ldretry'){location.reload();return}
  if(e.target.id==='insskip'){go('home');return}
  if(e.target.id==='rmore'){S.rep.n=(S.rep.n||20)+20;render();return}
  if(e.target.id==='esave'){
@@ -635,8 +713,9 @@ app.addEventListener('submit',async e=>{
 app.addEventListener('keydown',e=>{if(e.target.id==='catq'&&e.key==='Enter'){e.preventDefault();const b=document.querySelector('#plist button');if(b)b.click()}});
 
 /* ---------- restore ---------- */
-function restore(text){
- let d;try{d=JSON.parse(text)}catch(e){d=null}
+async function restore(text){
+ let d;try{d=JSON.parse(text);if(d&&d.enc===2)d=await openBackup(d)}catch(e){d=null}
+ if(d&&d.enc===1&&d.data){toast(t('bkAndroid'));return}
  if(!d||typeof d!=='object'||!Array.isArray(d.txs)){toast(t('bkBad'));return}
  const ty=x=>x&&(x.type==='in'||x.type==='out');
  const txs=d.txs.filter(x=>ty(x)&&x.id&&+x.ts>0).map(x=>Object.assign({},x,{id:String(x.id),ts:+x.ts,amt:+x.amt||0,rate:+x.rate||1,iqd:+x.iqd||0,cat:String(x.cat??''),cur:String(x.cur||'IQD'),desc:String(x.desc??'')}));
@@ -644,7 +723,7 @@ function restore(text){
  if((S.txs.length||S.cats.length)&&!confirm(t('bkConfirm').replace('%',txs.length).replace('#',S.txs.length)))return;
  const old=[S.txs,S.cats,S.settings];
  S.txs=txs;S.cats=cats;S.settings=Object.assign({name:'',rates:{}},d.settings&&typeof d.settings==='object'?d.settings:{});
- try{saveLocal()}catch(e){[S.txs,S.cats,S.settings]=old;toast(t('err'));return}
+ try{await saveLocal()}catch(e){[S.txs,S.cats,S.settings]=old;toast(t('err'));return}
  if(T[S.settings.lang]){S.lang=S.settings.lang;lsSet('.lang',S.lang)}
  lsSet('.chg',0);go('home');toast(t('bkRestored'));
 }
@@ -658,7 +737,6 @@ function textSize(){
 }
 try{if(history.state?.sub)history.replaceState(null,'')}catch(e){}
 addEventListener('popstate',()=>{if(S.screen!=='home'&&!history.state?.sub){S.screen='home';render()}});
-addEventListener('storage',e=>{if(e.key===LK){loadLocal();softRender()}});
 if(IOS&&!INSTALLED)S.screen='install';
 textSize();
 initStore();
